@@ -10,11 +10,61 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>AROOM HOME | آروم هوم</title>
+<title>AROOM HOME | آروم‌هوم</title>
 
-<link rel="stylesheet" href="style.css">
+<style>
 
-<script src="script.js" defer></script>
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Tahoma,Arial;background:#f5f6f8;color:#17243b}
+
+header{background:#101d35;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+
+.logo{font-size:25px;font-weight:bold;color:#d7b56d}
+
+.logo small{display:block;font-size:11px;color:white}
+
+nav a{color:white;text-decoration:none;margin:8px;font-size:13px}
+
+.hero{background:linear-gradient(130deg,#101d35,#243d60);color:white;text-align:center;padding:55px 15px}
+
+.hero h1{font-size:30px;margin:0 0 15px}
+
+.hero p{color:#e3e6ec}
+
+.search{background:white;color:#17243b;max-width:900px;margin:25px auto 0;padding:18px;border-radius:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+
+input,select,button{padding:13px;border:1px solid #ddd;border-radius:8px;font-family:inherit;width:100%}
+
+button{background:#c6a45c;color:#101d35;border:0;font-weight:bold;cursor:pointer}
+
+section{padding:35px 6%}
+
+h2{margin-bottom:22px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 15px #0000000c}
+
+.photo{height:145px;background:linear-gradient(135deg,#dce2e9,#aeb9c7);display:grid;place-items:center;font-size:45px}
+
+.info{padding:16px}
+
+.price{color:#a17c32;font-weight:bold;margin:12px 0}
+
+.tag{font-size:12px;color:#667085}
+
+.action{display:block;text-align:center;text-decoration:none;background:#142541;color:white;padding:13px;border-radius:8px;margin-top:12px}
+
+.formbox{background:white;padding:22px;border-radius:14px;max-width:600px}
+
+.formbox input,.formbox select{margin:7px 0}
+
+footer{background:#101d35;color:white;text-align:center;padding:28px;font-size:13px}
+
+@media(max-width:500px){.hero h1{font-size:23px}header{justify-content:center}nav{text-align:center}}
+
+</style>
 
 </head>
 
@@ -22,101 +72,195 @@
 
 <header>
 
-  <div class="logo">⌂ AROOM HOME</div>
+<div class="logo">AROOM HOME<small>آروم‌هوم | خانه‌ای برای انتخاب بهتر</small></div>
 
-  <p>سامانه هوشمند املاک ایران</p>
+<nav>
+
+<a href="#home">خانه</a>
+
+<a href="#listings">آگهی‌ها</a>
+
+<a href="#submit">ثبت ملک</a>
+
+<a href="#about">درباره ما</a>
+
+</nav>
 
 </header>
 
-<main class="container">
+<div class="hero" id="home">
 
-<section class="card">
-
-<h1>خانه رویایی خود را پیدا کنید</h1>
+<h1>خانه رویایی‌ات را پیدا کن</h1>
 
 <p>جست‌وجوی هوشمند املاک در سراسر ایران</p>
 
-<input id="searchInput" type="text" placeholder="شهر یا منطقه را وارد کنید">
+<div class="search">
 
-<button id="searchButton">جست‌وجوی ملک</button>
+<select id="city">
+
+<option value="">همه شهرها</option>
+
+<option>تهران</option><option>کرج</option><option>مشهد</option>
+
+<option>اصفهان</option><option>شیراز</option><option>تبریز</option>
+
+</select>
+
+<select id="type">
+
+<option value="">نوع ملک</option>
+
+<option>آپارتمان</option><option>خانه</option><option>ویلا</option>
+
+<option>زمین</option><option>مغازه</option><option>اداری</option>
+
+</select>
+
+<select id="deal">
+
+<option value="">نوع معامله</option>
+
+<option>فروش</option><option>اجاره</option><option>رهن</option><option>تهاتر</option>
+
+</select>
+
+<button onclick="searchHomes()">جست‌وجوی ملک</button>
+
+</div>
+
+</div>
+
+<section id="listings">
+
+<h2>آگهی‌های منتخب</h2>
+
+<div class="cards" id="cards">
+
+<div class="card" data-city="تهران" data-type="آپارتمان" data-deal="فروش">
+
+<div class="photo">🏢</div>
+
+<div class="info"><b>آپارتمان دوخوابه</b><p class="tag">تهران | ۹۰ متر | ۲ خواب</p><div class="price">قیمت: توافقی</div><span class="tag">نمونه نمایشی</span></div>
+
+</div>
+
+<div class="card" data-city="کرج" data-type="ویلا" data-deal="فروش">
+
+<div class="photo">🏡</div>
+
+<div class="info"><b>ویلای مدرن</b><p class="tag">کرج | ۲۰۰ متر | حیاط‌دار</p><div class="price">قیمت: توافقی</div><span class="tag">نمونه نمایشی</span></div>
+
+</div>
+
+<div class="card" data-city="مشهد" data-type="آپارتمان" data-deal="اجاره">
+
+<div class="photo">🏙️</div>
+
+<div class="info"><b>آپارتمان خوش‌نقشه</b><p class="tag">مشهد | ۷۵ متر | ۲ خواب</p><div class="price">رهن و اجاره: توافقی</div><span class="tag">نمونه نمایشی</span></div>
+
+</div>
+
+</div>
+
+<p id="empty" style="display:none">ملکی با این مشخصات پیدا نشد.</p>
 
 </section>
 
-<section class="card">
+<section id="submit">
 
-<h2>دسته‌بندی املاک</h2>
+<h2>ثبت درخواست ملک</h2>
 
-<div class="categories">
+<div class="formbox">
 
-<button>آپارتمان</button>
+<p>مالک یا مشاور هستید؟ مشخصات ملک را وارد کنید.</p>
 
-<button>خانه</button>
+<input id="name" placeholder="نام و نام خانوادگی">
 
-<button>ویلا</button>
+<input id="phone" placeholder="شماره تماس">
 
-<button>زمین</button>
+<select id="role"><option>مالک</option><option>مشاور املاک</option></select>
 
-<button>مغازه</button>
+<select id="property"><option>آپارتمان</option><option>خانه</option><option>ویلا</option><option>زمین</option><option>مغازه</option><option>اداری</option></select>
 
-<button>دفتر کار</button>
+<input id="area" type="number" placeholder="متراژ ملک">
+
+<input id="location" placeholder="استان و شهر">
+
+<button onclick="submitProperty()">ارسال درخواست ثبت ملک</button>
+
+<p id="message"></p>
 
 </div>
 
 </section>
 
-<section class="card">
+<section id="about">
 
-<h2>ثبت آگهی ملک</h2>
+<h2>درباره آروم‌هوم</h2>
 
-<form id="propertyForm">
-
-<input type="text" placeholder="عنوان ملک" required>
-
-<select required>
-
-<option value="">نوع معامله</option>
-
-<option>فروش</option>
-
-<option>اجاره</option>
-
-<option>رهن</option>
-
-<option>تهاتر</option>
-
-</select>
-
-<input type="text" placeholder="استان و شهر" required>
-
-<input type="number" placeholder="متراژ" required>
-
-<input type="number" placeholder="قیمت به تومان" required>
-
-<button type="submit">ثبت درخواست آگهی</button>
-
-</form>
+<p>آروم‌هوم بستری برای جست‌وجو و معرفی املاک در سراسر ایران است؛ با هدف ایجاد تجربه‌ای ساده، شفاف و مطمئن برای خریداران، فروشندگان و مشاوران املاک.</p>
 
 </section>
-
-<section class="card">
-
-<h2>درباره آروم هوم</h2>
-
-<p>پلتفرم هوشمند خرید، فروش، اجاره و تهاتر ملک در سراسر ایران.</p>
-
-</section>
-
-</main>
 
 <footer>
 
-<p>AROOM HOME</p>
+AROOM HOME © 2026
 
 <p>مدیریت: ارمین اسکندری</p>
 
-<p>تمام حقوق محفوظ است.</p>
-
 </footer>
+
+<script>
+
+function searchHomes(){
+
+ const city=document.getElementById('city').value;
+
+ const type=document.getElementById('type').value;
+
+ const deal=document.getElementById('deal').value;
+
+ let count=0;
+
+ document.querySelectorAll('.card').forEach(card=>{
+
+ const show=(!city||card.dataset.city===city)&&(!type||card.dataset.type===type)&&(!deal||card.dataset.deal===deal);
+
+ card.style.display=show?'block':'none';
+
+ if(show)count++;
+
+ });
+
+ document.getElementById('empty').style.display=count?'none':'block';
+
+}
+
+function submitProperty(){
+
+ const name=document.getElementById('name').value.trim();
+
+ const phone=document.getElementById('phone').value.trim();
+
+ const area=document.getElementById('area').value.trim();
+
+ const location=document.getElementById('location').value.trim();
+
+ const message=document.getElementById('message');
+
+ if(!name||!phone||!area||!location){
+
+ message.textContent='لطفاً همه مشخصات را تکمیل کنید.';
+
+ return;
+
+ }
+
+ message.textContent='درخواست شما در این نسخه نمایشی ثبت واقعی نمی‌شود. اتصال به پایگاه داده در مرحله بعد انجام می‌شود.';
+
+}
+
+</script>
 
 </body>
 
