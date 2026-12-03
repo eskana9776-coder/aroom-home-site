@@ -8,31 +8,29 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>AROOM HOME | آروم‌هوم</title>
+<title>AROOM HOME | ارم هوم</title>
 
 <style>
 
 *{box-sizing:border-box}
 
-body{margin:0;font-family:Tahoma,Arial;background:#f5f6f8;color:#17243b}
+body{margin:0;font-family:Tahoma;background:#f5f6f8;color:#17243b}
 
-header{background:#101d35;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+header{background:#101d35;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 
 .logo{font-size:25px;font-weight:bold;color:#d7b56d}
 
-.logo small{display:block;font-size:11px;color:white}
+.logo small{display:block;color:white;font-size:12px;margin-top:7px}
 
 nav a{color:white;text-decoration:none;margin:8px;font-size:13px}
 
-.hero{background:linear-gradient(130deg,#101d35,#243d60);color:white;text-align:center;padding:55px 15px}
+.hero{background:linear-gradient(130deg,#101d35,#294665);color:white;text-align:center;padding:55px 15px}
 
-.hero h1{font-size:30px;margin:0 0 15px}
+.hero h1{font-size:28px}
 
-.hero p{color:#e3e6ec}
-
-.search{background:white;color:#17243b;max-width:900px;margin:25px auto 0;padding:18px;border-radius:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.search,.formbox{background:white;color:#17243b;max-width:900px;margin:20px auto;padding:20px;border-radius:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 
 input,select,button{padding:13px;border:1px solid #ddd;border-radius:8px;font-family:inherit;width:100%}
 
@@ -40,13 +38,11 @@ button{background:#c6a45c;color:#101d35;border:0;font-weight:bold;cursor:pointer
 
 section{padding:35px 6%}
 
-h2{margin-bottom:22px}
-
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 
-.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 15px #0000000c}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 15px #0001}
 
-.photo{height:145px;background:linear-gradient(135deg,#dce2e9,#aeb9c7);display:grid;place-items:center;font-size:45px}
+.photo{height:140px;background:#dce2e9;display:grid;place-items:center;font-size:48px}
 
 .info{padding:16px}
 
@@ -54,15 +50,15 @@ h2{margin-bottom:22px}
 
 .tag{font-size:12px;color:#667085}
 
-.action{display:block;text-align:center;text-decoration:none;background:#142541;color:white;padding:13px;border-radius:8px;margin-top:12px}
+.formbox{display:block;max-width:600px}
 
-.formbox{background:white;padding:22px;border-radius:14px;max-width:600px}
+.formbox input,.formbox select{margin:6px 0}
 
-.formbox input,.formbox select{margin:7px 0}
+#message,#dbstatus{padding:12px;font-size:13px}
 
-footer{background:#101d35;color:white;text-align:center;padding:28px;font-size:13px}
+footer{background:#101d35;color:white;text-align:center;padding:25px}
 
-@media(max-width:500px){.hero h1{font-size:23px}header{justify-content:center}nav{text-align:center}}
+@media(max-width:500px){header{justify-content:center}.hero h1{font-size:23px}}
 
 </style>
 
@@ -72,7 +68,11 @@ footer{background:#101d35;color:white;text-align:center;padding:28px;font-size:1
 
 <header>
 
-<div class="logo">AROOM HOME<small>آروم‌هوم | خانه‌ای برای انتخاب بهتر</small></div>
+<div class="logo">AROOM HOME
+
+<small>ارم هوم | خانه‌ای برای انتخاب بهتر</small>
+
+</div>
 
 <nav>
 
@@ -92,39 +92,25 @@ footer{background:#101d35;color:white;text-align:center;padding:28px;font-size:1
 
 <h1>خانه رویایی‌ات را پیدا کن</h1>
 
-<p>جست‌وجوی هوشمند املاک در سراسر ایران</p>
+<p>جست‌وجوی املاک در سراسر ایران</p>
 
 <div class="search">
 
-<select id="city">
+<input id="searchCity" placeholder="نام شهر">
 
-<option value="">همه شهرها</option>
+<select id="searchType">
 
-<option>تهران</option><option>کرج</option><option>مشهد</option>
+<option value="">همه انواع ملک</option>
 
-<option>اصفهان</option><option>شیراز</option><option>تبریز</option>
+<option>آپارتمان</option><option>خانه</option>
 
-</select>
+<option>ویلا</option><option>زمین</option>
 
-<select id="type">
-
-<option value="">نوع ملک</option>
-
-<option>آپارتمان</option><option>خانه</option><option>ویلا</option>
-
-<option>زمین</option><option>مغازه</option><option>اداری</option>
+<option>مغازه</option><option>اداری</option>
 
 </select>
 
-<select id="deal">
-
-<option value="">نوع معامله</option>
-
-<option>فروش</option><option>اجاره</option><option>رهن</option><option>تهاتر</option>
-
-</select>
-
-<button onclick="searchHomes()">جست‌وجوی ملک</button>
+<button onclick="loadProperties()">جست‌وجو</button>
 
 </div>
 
@@ -132,61 +118,57 @@ footer{background:#101d35;color:white;text-align:center;padding:28px;font-size:1
 
 <section id="listings">
 
-<h2>آگهی‌های منتخب</h2>
+<h2>آگهی‌های املاک</h2>
 
-<div class="cards" id="cards">
+<p id="dbstatus">در حال اتصال به دیتابیس...</p>
 
-<div class="card" data-city="تهران" data-type="آپارتمان" data-deal="فروش">
+<div class="cards" id="cards"></div>
 
-<div class="photo">🏢</div>
-
-<div class="info"><b>آپارتمان دوخوابه</b><p class="tag">تهران | ۹۰ متر | ۲ خواب</p><div class="price">قیمت: توافقی</div><span class="tag">نمونه نمایشی</span></div>
-
-</div>
-
-<div class="card" data-city="کرج" data-type="ویلا" data-deal="فروش">
-
-<div class="photo">🏡</div>
-
-<div class="info"><b>ویلای مدرن</b><p class="tag">کرج | ۲۰۰ متر | حیاط‌دار</p><div class="price">قیمت: توافقی</div><span class="tag">نمونه نمایشی</span></div>
-
-</div>
-
-<div class="card" data-city="مشهد" data-type="آپارتمان" data-deal="اجاره">
-
-<div class="photo">🏙️</div>
-
-<div class="info"><b>آپارتمان خوش‌نقشه</b><p class="tag">مشهد | ۷۵ متر | ۲ خواب</p><div class="price">رهن و اجاره: توافقی</div><span class="tag">نمونه نمایشی</span></div>
-
-</div>
-
-</div>
-
-<p id="empty" style="display:none">ملکی با این مشخصات پیدا نشد.</p>
+<p id="empty"></p>
 
 </section>
 
 <section id="submit">
 
-<h2>ثبت درخواست ملک</h2>
+<h2>ثبت ملک جدید</h2>
 
 <div class="formbox">
 
-<p>مالک یا مشاور هستید؟ مشخصات ملک را وارد کنید.</p>
+<p>اطلاعات ملک خود را وارد کنید.</p>
 
-<input id="name" placeholder="نام و نام خانوادگی">
+<input id="name" placeholder="نام مالک یا مشاور">
+
+<input id="title" placeholder="عنوان آگهی">
 
 <input id="phone" placeholder="شماره تماس">
 
-<select id="role"><option>مالک</option><option>مشاور املاک</option></select>
+<select id="role">
 
-<select id="property"><option>آپارتمان</option><option>خانه</option><option>ویلا</option><option>زمین</option><option>مغازه</option><option>اداری</option></select>
+<option>مالک</option>
 
-<input id="area" type="number" placeholder="متراژ ملک">
+<option>مشاور املاک</option>
 
-<input id="location" placeholder="استان و شهر">
+</select>
 
-<button onclick="submitProperty()">ارسال درخواست ثبت ملک</button>
+<select id="property">
+
+<option>آپارتمان</option><option>خانه</option>
+
+<option>ویلا</option><option>زمین</option>
+
+<option>مغازه</option><option>اداری</option>
+
+</select>
+
+<input id="city" placeholder="شهر">
+
+<input id="area" type="number" placeholder="متراژ">
+
+<input id="bedrooms" type="number" placeholder="تعداد خواب">
+
+<input id="price" type="number" placeholder="قیمت به تومان">
+
+<button id="submitBtn" onclick="submitProperty()">ارسال درخواست ثبت ملک</button>
 
 <p id="message"></p>
 
@@ -196,9 +178,9 @@ footer{background:#101d35;color:white;text-align:center;padding:28px;font-size:1
 
 <section id="about">
 
-<h2>درباره آروم‌هوم</h2>
+<h2>درباره ارم هوم</h2>
 
-<p>آروم‌هوم بستری برای جست‌وجو و معرفی املاک در سراسر ایران است؛ با هدف ایجاد تجربه‌ای ساده، شفاف و مطمئن برای خریداران، فروشندگان و مشاوران املاک.</p>
+<p>سامانه معرفی و جست‌وجوی املاک در سراسر ایران.</p>
 
 </section>
 
@@ -206,59 +188,203 @@ footer{background:#101d35;color:white;text-align:center;padding:28px;font-size:1
 
 AROOM HOME © 2026
 
-<p>مدیریت: ارمین اسکندری</p>
+<p>مدیریت: آرمین اسکندری</p>
 
 </footer>
 
-<script>
+<script type="module">
 
-function searchHomes(){
+import {Client, TablesDB, ID} from
 
- const city=document.getElementById('city').value;
+'https://cdn.jsdelivr.net/npm/appwrite@29.5.0/+esm';
 
- const type=document.getElementById('type').value;
+const client = new Client()
 
- const deal=document.getElementById('deal').value;
+.setEndpoint('https://fra.cloud.appwrite.io/v1')
 
- let count=0;
+.setProject('6b096caa001045095859');
 
- document.querySelectorAll('.card').forEach(card=>{
+const db = new TablesDB(client);
 
- const show=(!city||card.dataset.city===city)&&(!type||card.dataset.type===type)&&(!deal||card.dataset.deal===deal);
+const DATABASE_ID = '6b096e3300184a3fe564';
 
- card.style.display=show?'block':'none';
+const TABLE_ID = 'properties';
 
- if(show)count++;
+const status = document.getElementById('dbstatus');
 
- });
+const cards = document.getElementById('cards');
 
- document.getElementById('empty').style.display=count?'none':'block';
+window.loadProperties = async function(){
+
+status.textContent='در حال دریافت آگهی‌ها...';
+
+cards.innerHTML='';
+
+try{
+
+const result = await db.listRows({
+
+databaseId:DATABASE_ID,
+
+tableId:TABLE_ID
+
+});
+
+const city = document.getElementById('searchCity').value.trim();
+
+const type = document.getElementById('searchType').value;
+
+const rows = result.rows.filter(item =>
+
+(!city || String(item.city || '').includes(city)) &&
+
+(!type || String(item.title || '').includes(type))
+
+);
+
+rows.forEach(item=>{
+
+const card=document.createElement('div');
+
+card.className='card';
+
+const photo=document.createElement('div');
+
+photo.className='photo';
+
+photo.textContent='🏠';
+
+const info=document.createElement('div');
+
+info.className='info';
+
+const heading=document.createElement('b');
+
+heading.textContent=item.title || 'ملک ثبت‌شده';
+
+const details=document.createElement('p');
+
+details.className='tag';
+
+details.textContent=
+
+(item.city || '')+' | '+(item.area || 0)+' متر | '+(item.bedrooms || 0)+' خواب';
+
+const price=document.createElement('div');
+
+price.className='price';
+
+price.textContent='قیمت: '+Number(item.price || 0).toLocaleString('fa-IR')+' تومان';
+
+info.append(heading,details,price);
+
+card.append(photo,info);
+
+cards.append(card);
+
+});
+
+document.getElementById('empty').textContent =
+
+rows.length ? '' : 'ملکی با این مشخصات پیدا نشد.';
+
+status.textContent='اتصال به دیتابیس برقرار است.';
+
+}catch(error){
+
+status.textContent='خطا در اتصال: '+error.message;
 
 }
 
-function submitProperty(){
+};
 
- const name=document.getElementById('name').value.trim();
+window.submitProperty = async function(){
 
- const phone=document.getElementById('phone').value.trim();
+const message=document.getElementById('message');
 
- const area=document.getElementById('area').value.trim();
+const btn=document.getElementById('submitBtn');
 
- const location=document.getElementById('location').value.trim();
+const name=document.getElementById('name').value.trim();
 
- const message=document.getElementById('message');
+const title=document.getElementById('title').value.trim();
 
- if(!name||!phone||!area||!location){
+const phone=document.getElementById('phone').value.trim();
 
- message.textContent='لطفاً همه مشخصات را تکمیل کنید.';
+const city=document.getElementById('city').value.trim();
 
- return;
+const area=Number(document.getElementById('area').value);
 
- }
+const bedrooms=Number(document.getElementById('bedrooms').value);
 
- message.textContent='درخواست شما در این نسخه نمایشی ثبت واقعی نمی‌شود. اتصال به پایگاه داده در مرحله بعد انجام می‌شود.';
+const price=Number(document.getElementById('price').value);
+
+if(!name || !title || !phone || !city || !area || !price){
+
+message.textContent='لطفاً اطلاعات ضروری را کامل کنید.';
+
+return;
 
 }
+
+if(!/^09\d{9}$/.test(phone)){
+
+message.textContent='شماره موبایل را صحیح وارد کنید.';
+
+return;
+
+}
+
+btn.disabled=true;
+
+message.textContent='در حال ثبت اطلاعات...';
+
+try{
+
+await db.createRow({
+
+databaseId:DATABASE_ID,
+
+tableId:TABLE_ID,
+
+rowId:ID.unique(),
+
+data:{
+
+name:name,
+
+title:title,
+
+city:city,
+
+area:area,
+
+bedrooms:bedrooms,
+
+price:price
+
+}
+
+});
+
+message.textContent='درخواست ثبت ملک ارسال شد.';
+
+document.querySelectorAll('.formbox input').forEach(el=>el.value='');
+
+await loadProperties();
+
+}catch(error){
+
+message.textContent='خطا در ثبت: '+error.message;
+
+}finally{
+
+btn.disabled=false;
+
+}
+
+};
+
+loadProperties();
 
 </script>
 
