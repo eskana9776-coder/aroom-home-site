@@ -8,7 +8,8 @@ export default async ({ req, res, log, error }) => {
     const databaseId = process.env.DATABASE_ID;
     const tableId = process.env.TABLE_ID;
     const adminId = process.env.ADMIN_USER_ID;
-    const apiKey = process.env.APPWRITE_FUNCTION_API_KEY;
+
+    const apiKey = req.headers["x-appwrite-key"];
 
     if (!endpoint || !projectId || !databaseId || !tableId || !apiKey) {
       return res.json({
@@ -50,7 +51,7 @@ export default async ({ req, res, log, error }) => {
       return res.json({ success: true, rows });
     }
 
-    // سایر عملیات نیازمند ورود کاربر هستند
+    // عملیات خصوصی نیازمند ورود کاربر
     const jwt = req.headers["x-appwrite-user-jwt"];
 
     if (!jwt) {
@@ -72,13 +73,19 @@ export default async ({ req, res, log, error }) => {
     if (action === "submit") {
       const data = req.bodyJson?.property || {};
 
+      const area = Number(data.area);
+      const price = Number(data.price);
+      const bedrooms = Number(data.bedrooms || 0);
+
       if (
         !data.title ||
         !data.city ||
-        !Number.isFinite(Number(data.area)) ||
-        Number(data.area) <= 0 ||
-        !Number.isFinite(Number(data.price)) ||
-        Number(data.price) <= 0
+        !Number.isFinite(area) ||
+        area <= 0 ||
+        !Number.isFinite(price) ||
+        price <= 0 ||
+        !Number.isFinite(bedrooms) ||
+        bedrooms < 0
       ) {
         return res.json({
           success: false,
@@ -93,9 +100,9 @@ export default async ({ req, res, log, error }) => {
         data: {
           title: String(data.title).slice(0, 150),
           city: String(data.city).slice(0, 100),
-          area: Number(data.area),
-          price: Number(data.price),
-          bedrooms: Math.max(0, Number(data.bedrooms || 0)),
+          area,
+          price,
+          bedrooms,
           name: String(data.name || "").slice(0, 100),
           phone: String(data.phone || "").slice(0, 30),
           property_type: String(data.property_type || "").slice(0, 50),
