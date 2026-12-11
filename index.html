@@ -18,15 +18,17 @@
 
 *{box-sizing:border-box}
 
+html{scroll-behavior:smooth}
+
 body{margin:0;font-family:Tahoma,Arial;background:#f4f6fa;color:#17243b}
 
 header{background:#101b32;color:white;padding:22px;text-align:center}
 
 .logo{color:#d5b36a;font-size:27px;font-weight:bold}
 
-nav{background:#182844;padding:14px;text-align:center}
+nav{background:#182844;padding:14px;text-align:center;line-height:2}
 
-nav a{color:white;text-decoration:none;margin:0 8px;font-size:13px}
+nav a{color:white;text-decoration:none;margin:0 8px;font-size:13px;white-space:nowrap}
 
 .hero{background:linear-gradient(135deg,#101b32,#263c60);color:white;text-align:center;padding:40px 15px}
 
@@ -46,7 +48,7 @@ nav a{color:white;text-decoration:none;margin:0 8px;font-size:13px}
 
 button{border:0;border-radius:9px;background:#c5a45e;color:#101b32;padding:13px 20px;font-weight:bold;font-family:inherit;cursor:pointer}
 
-button:disabled{opacity:.6}
+button:disabled{opacity:.6;cursor:not-allowed}
 
 .form-area{display:none;text-align:right;margin-top:22px}
 
@@ -90,27 +92,49 @@ textarea{min-height:90px}
 
 .story-note{font-size:12px;line-height:2;color:#697386}
 
-.number-words{
+.number-words{display:block;color:#98752f;font-size:12px;line-height:2;margin-top:6px;min-height:24px;font-weight:bold}
 
-display:block;
+/* پنل اشتراک */
 
-color:#98752f;
+.subscription-card{background:white;border:1px solid #e1e5ed;border-radius:15px;padding:22px;text-align:center;box-shadow:0 5px 18px #17243b12}
 
-font-size:12px;
+.subscription-card h3{margin-top:8px;color:#172944}
 
-line-height:2;
+.subscription-card .plan-icon{font-size:35px}
 
-margin-top:6px;
+.subscription-card .plan-price{font-size:20px;font-weight:bold;color:#9b7938;margin:15px 0}
 
-min-height:24px;
+.subscription-card p{font-size:13px;line-height:2;color:#697386}
 
-font-weight:bold;
+.subscription-card.silver{border:2px solid #aeb8c7}
 
-}
+.subscription-card.gold{border:2px solid #c5a45e}
+
+.subscription-card.selected{outline:3px solid #c5a45e;background:#fffdf7}
+
+.subscription-card button{width:100%}
+
+.subscription-box{background:white;border:1px solid #e1e5ed;border-radius:14px;padding:20px;margin-top:20px}
+
+.subscription-result{background:#fff8e9;border:1px solid #ead8aa;padding:15px;border-radius:10px;line-height:2;margin-top:15px;font-size:14px}
+
+.subscription-result strong{color:#98752f}
+
+.admin-name{color:#e0c47e;font-weight:bold}
 
 footer{background:#101b32;color:white;text-align:center;padding:25px;margin-top:40px;line-height:2}
 
 footer span{color:#d5b36a}
+
+@media(max-width:600px){
+
+ nav a{display:inline-block;margin:3px 6px}
+
+ .hero{padding:30px 12px}
+
+ .panel,.form-area{padding:17px}
+
+}
 
 </style>
 
@@ -134,6 +158,8 @@ footer span{color:#d5b36a}
 
   <a href="#stories">استوری‌ها</a>
 
+  <a href="#subscriptions">خرید اشتراک</a>
+
   <a href="#buyer">درخواست خریدار</a>
 
   <a href="#about">درباره ما</a>
@@ -151,6 +177,8 @@ footer span{color:#d5b36a}
 </section>
 
 <main class="container">
+
+<!-- پنل ثبت ملک -->
 
 <section id="panels">
 
@@ -240,15 +268,7 @@ footer span{color:#d5b36a}
 
           <option value="">انتخاب کنید</option>
 
-          <option>آپارتمان</option>
-
-          <option>خانه</option>
-
-          <option>ویلا</option>
-
-          <option>زمین</option>
-
-          <option>مغازه</option>
+          <option>آپارتمان</option><option>خانه</option><option>ویلا</option><option>زمین</option><option>مغازه</option>
 
         </select>
 
@@ -318,11 +338,7 @@ footer span{color:#d5b36a}
 
           <option value="">انتخاب کنید</option>
 
-          <option>آپارتمان</option>
-
-          <option>خانه</option>
-
-          <option>ویلا</option>
+          <option>آپارتمان</option><option>خانه</option><option>ویلا</option>
 
         </select>
 
@@ -394,13 +410,7 @@ footer span{color:#d5b36a}
 
         <label>نوع معامله</label>
 
-        <select>
-
-          <option>فروش</option>
-
-          <option>اجاره</option>
-
-        </select>
+        <select><option>فروش</option><option>اجاره</option></select>
 
       </div>
 
@@ -434,7 +444,7 @@ footer span{color:#d5b36a}
 
 </section>
 
-<!-- پنل استوری -->
+<!-- استوری مشاوران -->
 
 <section id="stories" style="margin-top:38px">
 
@@ -526,6 +536,138 @@ footer span{color:#d5b36a}
 
 </section>
 
+<!-- پنل خرید اشتراک -->
+
+<section id="subscriptions" style="margin-top:40px">
+
+  <div class="section-title">
+
+    <h2>پنل خرید اشتراک ارم هوم</h2>
+
+    <p>با انتخاب اشتراک مناسب، امکانات بیشتری برای معرفی فایل‌های ملکی داشته باشید.</p>
+
+  </div>
+
+  <div class="panels">
+
+    <div class="subscription-card" id="plan-free">
+
+      <div class="plan-icon">🏠</div>
+
+      <h3>اشتراک رایگان</h3>
+
+      <div class="plan-price">رایگان</div>
+
+      <p>شروع فعالیت در ارم هوم</p>
+
+      <p>ثبت‌نام و آشنایی با سامانه</p>
+
+      <p>امکانات پایه</p>
+
+      <button type="button" onclick="selectPlan('free')">انتخاب رایگان</button>
+
+    </div>
+
+    <div class="subscription-card silver" id="plan-silver">
+
+      <div class="plan-icon">🥈</div>
+
+      <h3>اشتراک نقره‌ای</h3>
+
+      <div class="plan-price">۲۹۹ هزار تومان</div>
+
+      <p>امکانات بیشتر برای مشاوران</p>
+
+      <p>اولویت نمایش آگهی</p>
+
+      <p>مناسب فعالیت حرفه‌ای</p>
+
+      <button type="button" onclick="selectPlan('silver')">انتخاب نقره‌ای</button>
+
+    </div>
+
+    <div class="subscription-card gold" id="plan-gold">
+
+      <div class="plan-icon">🥇</div>
+
+      <h3>اشتراک طلایی</h3>
+
+      <div class="plan-price">۵۹۹ هزار تومان</div>
+
+      <p>امکانات ویژه معرفی فایل</p>
+
+      <p>نمایش ویژه آگهی</p>
+
+      <p>مناسب مشاوران فعال</p>
+
+      <button type="button" onclick="selectPlan('gold')">انتخاب طلایی</button>
+
+    </div>
+
+  </div>
+
+  <div class="subscription-box">
+
+    <h3>محاسبه هزینه اشتراک</h3>
+
+    <div class="field">
+
+      <label>اشتراک انتخاب‌شده</label>
+
+      <select id="subscriptionPlan" onchange="calculateSubscription()">
+
+        <option value="free">رایگان</option>
+
+        <option value="silver">نقره‌ای</option>
+
+        <option value="gold">طلایی</option>
+
+      </select>
+
+    </div>
+
+    <div class="field">
+
+      <label>مدت اشتراک</label>
+
+      <select id="subscriptionDuration" onchange="calculateSubscription()">
+
+        <option value="1">۱ ماه</option>
+
+        <option value="3">۳ ماه</option>
+
+        <option value="6">۶ ماه</option>
+
+        <option value="12">۱۲ ماه</option>
+
+      </select>
+
+    </div>
+
+    <div class="subscription-result" id="subscriptionResult">
+
+      اشتراک رایگان انتخاب شده است.
+
+    </div>
+
+    <div class="form-buttons">
+
+      <button type="button" onclick="requestSubscription()">ثبت درخواست خرید اشتراک</button>
+
+    </div>
+
+    <div id="subscriptionMessage" class="status-message" aria-live="polite"></div>
+
+    <div class="info">
+
+      قیمت‌های این بخش نمونه و قابل تغییر هستند. در این نسخه پرداخت آنلاین و فعال‌سازی خودکار اشتراک هنوز راه‌اندازی نشده است. پس از ثبت درخواست، خرید واقعی انجام نمی‌شود.
+
+    </div>
+
+  </div>
+
+</section>
+
 <!-- درخواست خریداران -->
 
 <section id="buyer" style="margin-top:38px">
@@ -562,17 +704,9 @@ footer span{color:#d5b36a}
 
             <option value="">انتخاب کنید</option>
 
-            <option>آپارتمان</option>
+            <option>آپارتمان</option><option>خانه</option><option>ویلا</option>
 
-            <option>خانه</option>
-
-            <option>ویلا</option>
-
-            <option>زمین</option>
-
-            <option>مغازه</option>
-
-            <option>اداری</option>
+            <option>زمین</option><option>مغازه</option><option>اداری</option>
 
           </select>
 
@@ -678,6 +812,8 @@ footer span{color:#d5b36a}
 
   <div>ارم هوم | خانه‌ای برای انتخاب بهتر</div>
 
+  <div>مدیریت سامانه: <span class="admin-name">ارمین اسکندری</span></div>
+
   <span>تمام حقوق محفوظ است</span>
 
 </footer>
@@ -697,6 +833,8 @@ function openForm(id){
   closeForms();
 
   const el=document.getElementById(id);
+
+  if(!el)return;
 
   el.classList.add("active");
 
@@ -720,9 +858,11 @@ function demoSubmit(event){
 
 function showAgentNotice(){
 
-  document.getElementById("storyPublishForm").classList.add("active");
+  const form=document.getElementById("storyPublishForm");
 
-  document.getElementById("storyPublishForm").scrollIntoView({behavior:"smooth"});
+  form.classList.add("active");
+
+  form.scrollIntoView({behavior:"smooth"});
 
   document.getElementById("storyMessage").textContent=
 
@@ -764,49 +904,19 @@ function numberToPersianWords(value){
 
   let number=Math.floor(Number(value));
 
-  if(!Number.isFinite(number)||number<0||number>999999999999999){
-
-    return "";
-
-  }
+  if(!Number.isFinite(number)||number<0||number>999999999999999)return "";
 
   if(number===0)return "صفر";
 
-  const ones=[
+  const ones=["","یک","دو","سه","چهار","پنج","شش","هفت","هشت","نه"];
 
-    "","یک","دو","سه","چهار","پنج","شش","هفت","هشت","نه"
+  const teens=["ده","یازده","دوازده","سیزده","چهارده","پانزده","شانزده","هفده","هجده","نوزده"];
 
-  ];
+  const tens=["","","بیست","سی","چهل","پنجاه","شصت","هفتاد","هشتاد","نود"];
 
-  const teens=[
+  const hundreds=["","یکصد","دویست","سیصد","چهارصد","پانصد","ششصد","هفتصد","هشتصد","نهصد"];
 
-    "ده","یازده","دوازده","سیزده","چهارده",
-
-    "پانزده","شانزده","هفده","هجده","نوزده"
-
-  ];
-
-  const tens=[
-
-    "","","بیست","سی","چهل","پنجاه",
-
-    "شصت","هفتاد","هشتاد","نود"
-
-  ];
-
-  const hundreds=[
-
-    "","یکصد","دویست","سیصد","چهارصد",
-
-    "پانصد","ششصد","هفتصد","هشتصد","نهصد"
-
-  ];
-
-  const scales=[
-
-    "","هزار","میلیون","میلیارد","تریلیون"
-
-  ];
+  const scales=["","هزار","میلیون","میلیارد","تریلیون"];
 
   function threeDigits(num){
 
@@ -850,11 +960,7 @@ function numberToPersianWords(value){
 
       let part=threeDigits(chunk);
 
-      if(scales[groupIndex]){
-
-        part+=" "+scales[groupIndex];
-
-      }
+      if(scales[groupIndex])part+=" "+scales[groupIndex];
 
       groups.unshift(part);
 
@@ -888,13 +994,155 @@ function showNumberWords(input){
 
   const words=numberToPersianWords(value);
 
-  output.textContent=words
-
-    ?words+" تومان"
-
-    :"عدد معتبر وارد کنید.";
+  output.textContent=words?words+" تومان":"عدد معتبر وارد کنید.";
 
 }
+
+/* مدیریت پنل اشتراک */
+
+const planPrices={
+
+  free:0,
+
+  silver:299000,
+
+  gold:599000
+
+};
+
+const planNames={
+
+  free:"رایگان",
+
+  silver:"نقره‌ای",
+
+  gold:"طلایی"
+
+};
+
+let selectedPlan="free";
+
+function selectPlan(plan){
+
+  if(!planPrices.hasOwnProperty(plan))return;
+
+  selectedPlan=plan;
+
+  document.getElementById("subscriptionPlan").value=plan;
+
+  document.querySelectorAll(".subscription-card").forEach(card=>{
+
+    card.classList.remove("selected");
+
+  });
+
+  const selectedCard=document.getElementById("plan-"+plan);
+
+  if(selectedCard)selectedCard.classList.add("selected");
+
+  calculateSubscription();
+
+  document.getElementById("subscriptions").scrollIntoView({behavior:"smooth"});
+
+}
+
+function formatToman(value){
+
+  return Math.round(value).toLocaleString("fa-IR")+" تومان";
+
+}
+
+function calculateSubscription(){
+
+  const plan=document.getElementById("subscriptionPlan").value;
+
+  const duration=Number(document.getElementById("subscriptionDuration").value);
+
+  selectedPlan=plan;
+
+  const monthlyPrice=planPrices[plan];
+
+  let discount=0;
+
+  if(duration===3)discount=5;
+
+  if(duration===6)discount=10;
+
+  if(duration===12)discount=20;
+
+  const original=monthlyPrice*duration;
+
+  const discountAmount=original*discount/100;
+
+  const finalPrice=original-discountAmount;
+
+  let result="";
+
+  if(plan==="free"){
+
+    result="<strong>اشتراک رایگان</strong><br>هزینه قابل پرداخت: رایگان";
+
+  }else{
+
+    result=
+
+      "<strong>اشتراک "+planNames[plan]+"</strong><br>"+
+
+      "مدت: "+duration.toLocaleString("fa-IR")+" ماه<br>"+
+
+      "هزینه بدون تخفیف: "+formatToman(original)+"<br>"+
+
+      "تخفیف: "+discount.toLocaleString("fa-IR")+" درصد<br>"+
+
+      "مبلغ تخفیف: "+formatToman(discountAmount)+"<br>"+
+
+      "<strong>مبلغ نهایی: "+formatToman(finalPrice)+"</strong>";
+
+  }
+
+  document.getElementById("subscriptionResult").innerHTML=result;
+
+  document.getElementById("subscriptionMessage").textContent="";
+
+}
+
+function requestSubscription(){
+
+  const plan=document.getElementById("subscriptionPlan").value;
+
+  const duration=Number(document.getElementById("subscriptionDuration").value);
+
+  const message=document.getElementById("subscriptionMessage");
+
+  if(plan==="free"){
+
+    message.textContent="اشتراک رایگان انتخاب شده است. فعال‌سازی واقعی پس از راه‌اندازی حساب کاربری انجام می‌شود.";
+
+    return;
+
+  }
+
+  const discount=duration===3?5:duration===6?10:duration===12?20:0;
+
+  const total=planPrices[plan]*duration;
+
+  const finalPrice=total-(total*discount/100);
+
+  message.textContent=
+
+    "درخواست آزمایشی شما برای اشتراک "+planNames[plan]+
+
+    " به مدت "+duration+" ماه ثبت نمایشی شد. مبلغ محاسبه‌شده: "+
+
+    formatToman(finalPrice)+
+
+    ". هنوز پرداختی انجام نشده و اشتراک فعال نشده است.";
+
+}
+
+/* محاسبه اولیه اشتراک */
+
+calculateSubscription();
 
 /* ثبت درخواست خریدار در Appwrite */
 
