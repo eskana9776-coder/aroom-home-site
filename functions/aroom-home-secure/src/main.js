@@ -3,22 +3,22 @@ import { Client, Account, TablesDB, ID, Query } from "node-appwrite";
 
 export default async ({ req, res, log, error }) => {
   try {
-    const endpoint = process.env.APPWRITE_FUNCTION_API_ENDPOINT;
+    const endpoint =
+      process.env.APPWRITE_ENDPOINT ||
+      process.env.APPWRITE_FUNCTION_API_ENDPOINT;
+
     const projectId = process.env.APPWRITE_FUNCTION_PROJECT_ID;
     const databaseId = process.env.DATABASE_ID;
     const tableId = process.env.TABLE_ID;
+    const apiKey = process.env.APPWRITE_API_KEY;
     const adminId = process.env.ADMIN_USER_ID;
-
-    const apiKey = req.headers["x-appwrite-key"];
 
     if (!endpoint || !projectId || !databaseId || !tableId || !apiKey) {
       return res.json({
         success: false,
-        message: "تنظیمات سرور کامل نیست."
+        message: "تنظیمات امن سرور کامل نیست."
       });
     }
-
-    const action = req.bodyJson?.action;
 
     const serverClient = new Client()
       .setEndpoint(endpoint)
@@ -26,8 +26,9 @@ export default async ({ req, res, log, error }) => {
       .setKey(apiKey);
 
     const db = new TablesDB(serverClient);
+    const action = req.bodyJson?.action;
 
-    // نمایش عمومی آگهی‌های تأییدشده
+    // نمایش آگهی‌های تأییدشده
     if (action === "list") {
       const result = await db.listRows({
         databaseId,
@@ -51,7 +52,7 @@ export default async ({ req, res, log, error }) => {
       return res.json({ success: true, rows });
     }
 
-    // عملیات خصوصی نیازمند ورود کاربر
+    // احراز هویت کاربر
     const jwt = req.headers["x-appwrite-user-jwt"];
 
     if (!jwt) {
@@ -69,7 +70,7 @@ export default async ({ req, res, log, error }) => {
     const account = new Account(userClient);
     const user = await account.get();
 
-    // ثبت آگهی با وضعیت انتظار
+    // ثبت آگهی برای بررسی مدیر
     if (action === "submit") {
       const data = req.bodyJson?.property || {};
 
@@ -104,9 +105,11 @@ export default async ({ req, res, log, error }) => {
           price,
           bedrooms,
           name: String(data.name || "").slice(0, 100),
+          owner_name: String(data.owner_name || "").slice(0, 100),
           phone: String(data.phone || "").slice(0, 30),
           property_type: String(data.property_type || "").slice(0, 50),
           description: String(data.description || "").slice(0, 2000),
+          user_id: user.$id,
           owner_id: user.$id,
           status: "pending"
         }
@@ -119,7 +122,7 @@ export default async ({ req, res, log, error }) => {
       });
     }
 
-    // تأیید یا رد آگهی فقط توسط مدیر
+    // تأیید یا رد آگهی توسط مدیر اصلی
     if (action === "approve" || action === "reject") {
       if (!adminId || user.$id !== adminId) {
         return res.json({
@@ -164,7 +167,7 @@ export default async ({ req, res, log, error }) => {
 
     return res.json({
       success: false,
-      message: "خطای سرور؛ تنظیمات را بررسی کنید."
+      message: "خطای سرور؛ تنظیمات و ساختار جدول را بررسی کنید."
     });
   }
 };
