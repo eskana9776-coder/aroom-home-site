@@ -18,9 +18,37 @@
 
 *{box-sizing:border-box}
 
-body{margin:0;font-family:Tahoma;background:#f5f6f8;color:#17243b}
+body{
 
-header{background:#101b32;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+ margin:0;
+
+ font-family:Tahoma,Arial,sans-serif;
+
+ background:#f5f6f8;
+
+ color:#17243b;
+
+}
+
+header{
+
+ background:#101b32;
+
+ color:white;
+
+ padding:18px 6%;
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+ flex-wrap:wrap;
+
+ gap:12px;
+
+}
 
 .logo{font-size:24px;font-weight:bold;color:#d8b66a}
 
@@ -28,25 +56,73 @@ header{background:#101b32;color:white;padding:18px 6%;display:flex;justify-conte
 
 nav a{color:white;text-decoration:none;margin:7px;font-size:13px}
 
-.hero{background:linear-gradient(130deg,#101b32,#294665);color:white;text-align:center;padding:45px 15px}
+.hero{
+
+ background:linear-gradient(130deg,#101b32,#294665);
+
+ color:white;text-align:center;padding:45px 15px;
+
+}
 
 .hero h1{font-size:26px}
 
-.search,.formbox{background:white;color:#17243b;max-width:900px;margin:20px auto;padding:20px;border-radius:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.search,.formbox{
 
-input,select,button{padding:13px;border:1px solid #ddd;border-radius:8px;font-family:inherit;width:100%}
+ background:white;color:#17243b;max-width:900px;
 
-button{background:#d8b66a;color:#101b32;border:0;font-weight:bold;cursor:pointer}
+ margin:20px auto;padding:20px;border-radius:14px;
+
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+
+ gap:10px;
+
+}
+
+input,select,button,textarea{
+
+ padding:13px;border:1px solid #ddd;border-radius:8px;
+
+ font-family:inherit;width:100%;font-size:14px;
+
+}
+
+button{
+
+ background:#d8b66a;color:#101b32;border:0;
+
+ font-weight:bold;cursor:pointer;
+
+}
 
 button:disabled{opacity:.5;cursor:not-allowed}
 
 section{padding:30px 6%}
 
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.cards{
 
-.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 15px #0001}
+ display:grid;
 
-.photo{height:140px;background:#dce2e9;display:grid;place-items:center;font-size:48px}
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+ gap:18px;
+
+}
+
+.card{
+
+ background:white;border-radius:13px;overflow:hidden;
+
+ box-shadow:0 3px 15px #0001;
+
+}
+
+.photo{
+
+ height:140px;background:#dce2e9;
+
+ display:grid;place-items:center;font-size:48px;
+
+}
 
 .info{padding:16px}
 
@@ -54,15 +130,21 @@ section{padding:30px 6%}
 
 .tag{font-size:12px;color:#667085}
 
-.formbox{display:block;max-width:600px}
+.formbox{display:block;max-width:650px}
 
 .formbox input,.formbox select{margin:6px 0}
 
-#message,#dbstatus{padding:12px;font-size:13px}
+#message,#dbstatus{padding:12px;font-size:13px;line-height:2}
 
-footer{background:#101b32;color:white;text-align:center;padding:25px}
+footer{
 
-/* Story section */
+ background:#101b32;color:white;text-align:center;padding:25px;
+
+}
+
+.note{font-size:12px;line-height:2;color:#697386}
+
+/* استوری */
 
 .story-section{
 
@@ -82,15 +164,17 @@ footer{background:#101b32;color:white;text-align:center;padding:25px}
 
  width:76px;height:76px;padding:3px;margin:auto auto 8px;
 
- border-radius:50%;background:linear-gradient(135deg,#f9e3a5,#a77b2e);
+ border-radius:50%;
+
+ background:linear-gradient(135deg,#f9e3a5,#a77b2e);
 
 }
 
 .story-ring img{
 
- width:100%;height:100%;object-fit:cover;border-radius:50%;
+ width:100%;height:100%;object-fit:cover;
 
- border:3px solid #101b32;
+ border-radius:50%;border:3px solid #101b32;
 
 }
 
@@ -128,7 +212,7 @@ footer{background:#101b32;color:white;text-align:center;padding:25px}
 
 .story-preview p{line-height:2}
 
-.story-preview .story-brand{
+.story-brand{
 
  position:absolute;top:20px;font-weight:bold;color:#d8b66a;
 
@@ -136,13 +220,179 @@ footer{background:#101b32;color:white;text-align:center;padding:25px}
 
 .story-close{margin-top:15px;width:150px}
 
-.story-link{background:#d8b66a;padding:12px 22px;border-radius:8px;color:#101b32}
+.story-link{
+
+ background:#d8b66a;padding:12px 22px;
+
+ border-radius:8px;color:#101b32;
+
+}
+
+/* پنل مشاور */
+
+.consultant-area{
+
+ direction:rtl;margin:22px 6%;
+
+ font-family:Tahoma,Arial,sans-serif;color:#17243b;
+
+}
+
+.ah-card{
+
+ background:#fff;border:1px solid #e3e6eb;
+
+ border-radius:16px;padding:18px;margin-bottom:18px;
+
+ box-shadow:0 3px 14px #0000000c;
+
+}
+
+.ah-title{
+
+ font-size:18px;font-weight:bold;color:#101b32;
+
+ margin:0 0 16px;
+
+}
+
+.ah-profile{display:flex;align-items:center;gap:15px}
+
+.ah-photo{
+
+ width:85px;height:85px;border-radius:50%;
+
+ border:3px solid #d8b66a;object-fit:cover;background:#eee;
+
+}
+
+.ah-levels{
+
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+
+}
+
+.ah-level{
+
+ padding:18px 8px;border-radius:12px;
+
+ text-align:center;font-weight:bold;
+
+}
+
+.ah-level small{
+
+ display:block;margin-top:9px;font-size:12px;font-weight:normal;
+
+}
+
+.ah-white{background:#f0f1f3;color:#26344a}
+
+.ah-silver{background:#c5ccd5;color:#18263c;border:2px solid #8e9aa9}
+
+.ah-gold{background:#e8ce88;color:#493718}
+
+.ah-vip{background:#263957;color:white}
+
+.ah-stats{
+
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+
+}
+
+.ah-stat{
+
+ background:#f4f6f9;border-radius:12px;padding:16px 7px;text-align:center;
+
+}
+
+.ah-number{
+
+ display:block;font-size:25px;font-weight:bold;color:#a17c32;
+
+}
+
+.ah-caption{
+
+ display:block;font-size:12px;color:#44516a;
+
+ margin-top:9px;line-height:1.9;
+
+}
+
+.ah-note{font-size:12px;line-height:2;color:#697386}
+
+.ah-btn{
+
+ display:block;width:100%;padding:13px;border:0;
+
+ border-radius:9px;background:#101b32;color:white;
+
+ font-family:Tahoma;font-weight:bold;cursor:pointer;margin-top:12px;
+
+}
+
+.ah-input{
+
+ width:100%;padding:13px;margin:6px 0;
+
+ border:1px solid #d8dce4;border-radius:9px;
+
+ font-family:Tahoma;
+
+}
+
+.ah-panels{
+
+ display:grid;grid-template-columns:1fr;gap:12px;
+
+}
+
+.ah-panel{
+
+ border:1px solid #e0e4eb;border-radius:12px;
+
+ padding:16px;background:#f8f9fb;
+
+}
+
+.ah-panel h3{margin:0 0 8px}
+
+.ah-panel p{font-size:12px;color:#697386}
+
+.ah-form{display:none;margin-top:15px}
+
+.ah-form.active{display:block}
+
+.ah-form label{
+
+ display:block;font-size:12px;color:#44516a;margin-top:8px;
+
+}
+
+.ah-story{
+
+ background:#101b32;color:white;border-radius:14px;padding:18px;
+
+}
+
+.ah-story h3{color:#d8b66a}
+
+@media(min-width:650px){
+
+ .ah-panels{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+ .ah-levels{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+}
 
 @media(max-width:500px){
 
  header{justify-content:center}
 
  .hero h1{font-size:22px}
+
+ nav{text-align:center}
 
 }
 
@@ -154,7 +404,9 @@ footer{background:#101b32;color:white;text-align:center;padding:25px}
 
 <header>
 
- <div class="logo">AROOM HOME
+ <div class="logo">
+
+  AROOM HOME
 
   <small>ارم هوم | خانه‌ای برای انتخاب بهتر</small>
 
@@ -167,6 +419,8 @@ footer{background:#101b32;color:white;text-align:center;padding:25px}
   <a href="#stories">استوری‌ها</a>
 
   <a href="#listings">آگهی‌ها</a>
+
+  <a href="#consultant">پنل مشاور</a>
 
   <a href="#submit">ثبت ملک</a>
 
@@ -190,11 +444,17 @@ footer{background:#101b32;color:white;text-align:center;padding:25px}
 
    <option value="">همه انواع ملک</option>
 
-   <option>آپارتمان</option><option>خانه</option>
+   <option>آپارتمان</option>
 
-   <option>ویلا</option><option>زمین</option>
+   <option>خانه</option>
 
-   <option>مغازه</option><option>اداری</option>
+   <option>ویلا</option>
+
+   <option>زمین</option>
+
+   <option>مغازه</option>
+
+   <option>اداری</option>
 
   </select>
 
@@ -204,7 +464,7 @@ footer{background:#101b32;color:white;text-align:center;padding:25px}
 
 </div>
 
-<!-- Stories -->
+<!-- استوری مشاوران -->
 
 <section class="story-section" id="stories">
 
@@ -238,13 +498,15 @@ footer{background:#101b32;color:white;text-align:center;padding:25px}
 
  <p class="story-note">
 
-  پنل انتشار استوری پس از ورود و تأیید حساب مشاور فعال می‌شود.
+  انتشار استوری پس از ورود و تأیید حساب مشاور فعال می‌شود.
 
  </p>
 
  <button onclick="agentNotice()">ورود مشاور و انتشار استوری</button>
 
 </section>
+
+<!-- آگهی‌ها -->
 
 <section id="listings">
 
@@ -258,49 +520,379 @@ footer{background:#101b32;color:white;text-align:center;padding:25px}
 
 </section>
 
-<section id="submit">
+<!-- پنل مشاور -->
 
- <h2>ثبت ملک جدید</h2>
+<section class="consultant-area" id="consultant">
 
- <div class="formbox">
+ <div class="ah-card">
 
-  <p>اطلاعات ملک را وارد کنید.</p>
+  <h2 class="ah-title">پروفایل مشاور</h2>
 
-  <input id="name" placeholder="نام مالک یا مشاور">
+  <div class="ah-profile">
 
-  <input id="title" placeholder="عنوان آگهی">
+   <img id="consultantPhoto" class="ah-photo"
 
-  <input id="phone" placeholder="شماره تماس">
+    src="https://placehold.co/150x150?text=AROOM"
 
-  <select id="role">
+    alt="عکس مشاور">
 
-   <option>مالک</option>
+   <div>
 
-   <option>مشاور املاک</option>
+    <strong>مشاور ارم هوم</strong>
 
-  </select>
+    <p class="ah-note">عکس و مشخصات مشاور</p>
 
-  <select id="property">
+    <label class="ah-btn" style="display:inline-block;width:auto">
 
-   <option>آپارتمان</option><option>خانه</option>
+     انتخاب عکس مشاور
 
-   <option>ویلا</option><option>زمین</option>
+     <input type="file" accept="image/*" hidden
 
-   <option>مغازه</option><option>اداری</option>
+      onchange="previewConsultantPhoto(event)">
 
-  </select>
+    </label>
 
-  <input id="city" placeholder="شهر">
+   </div>
 
-  <input id="area" type="number" placeholder="متراژ">
+  </div>
 
-  <input id="bedrooms" type="number" placeholder="تعداد خواب">
+ </div>
 
-  <input id="price" type="number" placeholder="قیمت به تومان">
+ <div class="ah-card">
 
-  <button id="submitBtn" onclick="submitProperty()">ارسال درخواست ثبت ملک</button>
+  <h2 class="ah-title">پلکان سطح مشاوره و اشتراک</h2>
 
-  <p id="message"></p>
+  <div class="ah-levels">
+
+   <div class="ah-level ah-white">
+
+    سفید
+
+    <small>سطح پایه</small>
+
+   </div>
+
+   <div class="ah-level ah-silver">
+
+    نقره‌ای ویژه
+
+    <small>سطح ویژه مشاور</small>
+
+   </div>
+
+   <div class="ah-level ah-gold">
+
+    طلایی
+
+    <small>سطح حرفه‌ای</small>
+
+   </div>
+
+   <div class="ah-level ah-vip">
+
+    VIP
+
+    <small>بالاترین سطح</small>
+
+   </div>
+
+  </div>
+
+  <p class="ah-note">
+
+   فعال‌سازی اشتراک پس از پرداخت و تأیید مدیریت انجام می‌شود.
+
+  </p>
+
+ </div>
+
+ <div class="ah-card">
+
+  <h2 class="ah-title">امتیاز و رتبه مشاور</h2>
+
+  <div class="ah-stats">
+
+   <div class="ah-stat">
+
+    <span class="ah-number">—</span>
+
+    <span class="ah-caption">امتیاز مشاور</span>
+
+   </div>
+
+   <div class="ah-stat">
+
+    <span class="ah-number">—</span>
+
+    <span class="ah-caption">رتبه مشاور در منطقه</span>
+
+   </div>
+
+   <div class="ah-stat">
+
+    <span class="ah-number">—</span>
+
+    <span class="ah-caption">تعداد آگهی‌های فعال</span>
+
+   </div>
+
+   <div class="ah-stat">
+
+    <span class="ah-number">—</span>
+
+    <span class="ah-caption">مجموع بازدید آگهی‌ها</span>
+
+   </div>
+
+  </div>
+
+  <p class="ah-note">
+
+   رتبه هر مشاور بر اساس عملکرد واقعی و در همان منطقه محاسبه می‌شود.
+
+  </p>
+
+ </div>
+
+ <div class="ah-card ah-story">
+
+  <h3>استوری مشاوران</h3>
+
+  <p class="ah-note" style="color:#eee">
+
+   انتشار استوری مخصوص مشاوران تأییدشده است.
+
+   مالک‌ها و خریداران می‌توانند استوری‌ها را مشاهده کنند.
+
+  </p>
+
+  <button class="ah-btn" style="background:#d8b66a;color:#101b32"
+
+   onclick="agentNotice()">
+
+   + انتشار استوری ملک
+
+  </button>
+
+ </div>
+
+ <!-- پنل‌های مستقل -->
+
+ <div class="ah-card" id="submit">
+
+  <h2 class="ah-title">پنل‌های ثبت آگهی</h2>
+
+  <div class="ah-panels">
+
+   <div class="ah-panel">
+
+    <h3>پنل فروش</h3>
+
+    <p>ثبت آگهی فروش ملک</p>
+
+    <button class="ah-btn" onclick="showAhForm('sale')">
+
+     ورود به پنل فروش
+
+    </button>
+
+   </div>
+
+   <div class="ah-panel">
+
+    <h3>پنل رهن</h3>
+
+    <p>ثبت آگهی رهن کامل ملک</p>
+
+    <button class="ah-btn" onclick="showAhForm('mortgage')">
+
+     ورود به پنل رهن
+
+    </button>
+
+   </div>
+
+   <div class="ah-panel">
+
+    <h3>پنل اجاره</h3>
+
+    <p>ثبت آگهی اجاره ماهانه</p>
+
+    <button class="ah-btn" onclick="showAhForm('rent')">
+
+     ورود به پنل اجاره
+
+    </button>
+
+   </div>
+
+  </div>
+
+  <!-- فرم فروش -->
+
+  <div id="ahSaleForm" class="ah-form">
+
+   <h3>ثبت آگهی فروش</h3>
+
+   <label>نام مالک یا مشاور</label>
+
+   <input id="saleName" class="ah-input" placeholder="نام و نام خانوادگی">
+
+   <label>عنوان آگهی</label>
+
+   <input id="saleTitle" class="ah-input" placeholder="مثلاً آپارتمان خوش‌نقشه">
+
+   <label>شماره تماس</label>
+
+   <input id="salePhone" class="ah-input" placeholder="09xxxxxxxxx" inputmode="numeric">
+
+   <label>نوع ملک</label>
+
+   <select id="saleProperty" class="ah-input">
+
+    <option>آپارتمان</option><option>خانه</option><option>ویلا</option>
+
+    <option>زمین</option><option>مغازه</option><option>اداری</option>
+
+   </select>
+
+   <label>شهر</label>
+
+   <input id="saleCity" class="ah-input" placeholder="شهر">
+
+   <label>متراژ</label>
+
+   <input id="saleArea" class="ah-input" type="number" placeholder="متراژ به متر">
+
+   <label>تعداد خواب</label>
+
+   <input id="saleBedrooms" class="ah-input" type="number" placeholder="تعداد خواب">
+
+   <label>قیمت فروش به تومان</label>
+
+   <input id="salePrice" class="ah-input" type="number" placeholder="قیمت کل">
+
+   <button class="ah-btn" onclick="submitSeparateProperty('sale')">
+
+    ارسال درخواست فروش
+
+   </button>
+
+   <p id="saleMessage" class="ah-note"></p>
+
+  </div>
+
+  <!-- فرم رهن -->
+
+  <div id="ahMortgageForm" class="ah-form">
+
+   <h3>ثبت آگهی رهن کامل</h3>
+
+   <label>نام مالک یا مشاور</label>
+
+   <input id="mortgageName" class="ah-input" placeholder="نام و نام خانوادگی">
+
+   <label>عنوان آگهی</label>
+
+   <input id="mortgageTitle" class="ah-input" placeholder="عنوان ملک">
+
+   <label>شماره تماس</label>
+
+   <input id="mortgagePhone" class="ah-input" placeholder="09xxxxxxxxx" inputmode="numeric">
+
+   <label>نوع ملک</label>
+
+   <select id="mortgageProperty" class="ah-input">
+
+    <option>آپارتمان</option><option>خانه</option><option>ویلا</option>
+
+    <option>مغازه</option><option>اداری</option>
+
+   </select>
+
+   <label>شهر</label>
+
+   <input id="mortgageCity" class="ah-input" placeholder="شهر">
+
+   <label>متراژ</label>
+
+   <input id="mortgageArea" class="ah-input" type="number" placeholder="متراژ به متر">
+
+   <label>تعداد خواب</label>
+
+   <input id="mortgageBedrooms" class="ah-input" type="number" placeholder="تعداد خواب">
+
+   <label>مبلغ رهن کامل به تومان</label>
+
+   <input id="mortgagePrice" class="ah-input" type="number" placeholder="مبلغ رهن">
+
+   <button class="ah-btn" onclick="submitSeparateProperty('mortgage')">
+
+    ارسال درخواست رهن
+
+   </button>
+
+   <p id="mortgageMessage" class="ah-note"></p>
+
+  </div>
+
+  <!-- فرم اجاره -->
+
+  <div id="ahRentForm" class="ah-form">
+
+   <h3>ثبت آگهی اجاره</h3>
+
+   <label>نام مالک یا مشاور</label>
+
+   <input id="rentName" class="ah-input" placeholder="نام و نام خانوادگی">
+
+   <label>عنوان آگهی</label>
+
+   <input id="rentTitle" class="ah-input" placeholder="عنوان ملک">
+
+   <label>شماره تماس</label>
+
+   <input id="rentPhone" class="ah-input" placeholder="09xxxxxxxxx" inputmode="numeric">
+
+   <label>نوع ملک</label>
+
+   <select id="rentProperty" class="ah-input">
+
+    <option>آپارتمان</option><option>خانه</option><option>ویلا</option>
+
+    <option>مغازه</option><option>اداری</option>
+
+   </select>
+
+   <label>شهر</label>
+
+   <input id="rentCity" class="ah-input" placeholder="شهر">
+
+   <label>متراژ</label>
+
+   <input id="rentArea" class="ah-input" type="number" placeholder="متراژ به متر">
+
+   <label>تعداد خواب</label>
+
+   <input id="rentBedrooms" class="ah-input" type="number" placeholder="تعداد خواب">
+
+   <label>مبلغ رهن به تومان</label>
+
+   <input id="rentDeposit" class="ah-input" type="number" placeholder="مبلغ رهن">
+
+   <label>اجاره ماهانه به تومان</label>
+
+   <input id="rentMonthly" class="ah-input" type="number" placeholder="اجاره ماهانه">
+
+   <button class="ah-btn" onclick="submitSeparateProperty('rent')">
+
+    ارسال درخواست اجاره
+
+   </button>
+
+   <p id="rentMessage" class="ah-note"></p>
+
+  </div>
 
  </div>
 
@@ -322,7 +914,7 @@ footer{background:#101b32;color:white;text-align:center;padding:25px}
 
 </footer>
 
-<!-- Story viewer -->
+<!-- نمایش استوری -->
 
 <div class="story-view" id="storyView">
 
@@ -365,6 +957,54 @@ function closeStory(){
 function agentNotice(){
 
  alert('انتشار استوری پس از ورود و تأیید حساب مشاور فعال می‌شود.');
+
+}
+
+function previewConsultantPhoto(event){
+
+ const file=event.target.files[0];
+
+ if(!file || !file.type.startsWith('image/')) return;
+
+ const reader=new FileReader();
+
+ reader.onload=function(){
+
+  document.getElementById('consultantPhoto').src=reader.result;
+
+ };
+
+ reader.readAsDataURL(file);
+
+}
+
+function showAhForm(type){
+
+ document.querySelectorAll('.ah-form').forEach(function(form){
+
+  form.classList.remove('active');
+
+ });
+
+ const ids={
+
+  sale:'ahSaleForm',
+
+  mortgage:'ahMortgageForm',
+
+  rent:'ahRentForm'
+
+ };
+
+ const form=document.getElementById(ids[type]);
+
+ if(form){
+
+  form.classList.add('active');
+
+  form.scrollIntoView({behavior:'smooth',block:'start'});
+
+ }
 
 }
 
@@ -416,7 +1056,7 @@ window.loadProperties = async function(){
 
    (!city || String(item.city || '').includes(city)) &&
 
-   (!type || String(item.title || '').includes(type))
+   (!type || String(item.property_type || item.title || '').includes(type))
 
   );
 
@@ -478,27 +1118,65 @@ window.loadProperties = async function(){
 
 };
 
-window.submitProperty = async function(){
+window.submitSeparateProperty = async function(type){
 
- const message=document.getElementById('message');
+ const prefix={
 
- const btn=document.getElementById('submitBtn');
+  sale:'sale',
 
- const name=document.getElementById('name').value.trim();
+  mortgage:'mortgage',
 
- const title=document.getElementById('title').value.trim();
+  rent:'rent'
 
- const phone=document.getElementById('phone').value.trim();
+ }[type];
 
- const city=document.getElementById('city').value.trim();
+ const message=document.getElementById(prefix+'Message');
 
- const area=Number(document.getElementById('area').value);
+ const name=document.getElementById(prefix+'Name').value.trim();
 
- const bedrooms=Number(document.getElementById('bedrooms').value);
+ const title=document.getElementById(prefix+'Title').value.trim();
 
- const price=Number(document.getElementById('price').value);
+ const phone=document.getElementById(prefix+'Phone').value.trim();
 
- if(!name || !title || !phone || !city || !area || !price){
+ const property=document.getElementById(prefix+'Property').value;
+
+ const city=document.getElementById(prefix+'City').value.trim();
+
+ const area=Number(document.getElementById(prefix+'Area').value);
+
+ const bedrooms=Number(document.getElementById(prefix+'Bedrooms').value);
+
+ let price=0;
+
+ let deposit=0;
+
+ let monthly=0;
+
+ if(type==='sale'){
+
+  price=Number(document.getElementById('salePrice').value);
+
+ }
+
+ if(type==='mortgage'){
+
+  deposit=Number(document.getElementById('mortgagePrice').value);
+
+  price=deposit;
+
+ }
+
+ if(type==='rent'){
+
+  deposit=Number(document.getElementById('rentDeposit').value);
+
+  monthly=Number(document.getElementById('rentMonthly').value);
+
+  price=monthly;
+
+ }
+
+ if(!name || !title || !phone || !city || !area){
 
   message.textContent='لطفاً اطلاعات ضروری را کامل کنید.';
 
@@ -514,11 +1192,63 @@ window.submitProperty = async function(){
 
  }
 
- btn.disabled=true;
+ if(type==='sale' && !price){
 
- message.textContent='در حال ثبت اطلاعات...';
+  message.textContent='قیمت فروش را وارد کنید.';
+
+  return;
+
+ }
+
+ if(type==='mortgage' && !deposit){
+
+  message.textContent='مبلغ رهن را وارد کنید.';
+
+  return;
+
+ }
+
+ if(type==='rent' && !deposit && !monthly){
+
+  message.textContent='مبلغ رهن یا اجاره را وارد کنید.';
+
+  return;
+
+ }
+
+ message.textContent='در حال ارسال درخواست...';
 
  try{
+
+  const data={
+
+   name:name,
+
+   title:title,
+
+   phone:phone,
+
+   city:city,
+
+   property_type:property,
+
+   area:area,
+
+   bedrooms:bedrooms,
+
+   price:price,
+
+   listing_type:type,
+
+   deposit_amount:deposit,
+
+   monthly_rent:monthly,
+
+   status:'pending',
+
+   is_verified:false
+
+  };
 
   await db.createRow({
 
@@ -528,37 +1258,19 @@ window.submitProperty = async function(){
 
    rowId:ID.unique(),
 
-   data:{
-
-    name:name,
-
-    title:title,
-
-    city:city,
-
-    area:area,
-
-    bedrooms:bedrooms,
-
-    price:price
-
-   }
+   data:data
 
   });
 
-  message.textContent='درخواست ثبت ملک ارسال شد.';
-
-  document.querySelectorAll('.formbox input').forEach(el=>el.value='');
+  message.textContent='درخواست به دیتابیس ارسال شد.';
 
   await loadProperties();
 
  }catch(error){
 
-  message.textContent='خطا در ثبت: '+error.message;
+  message.textContent='خطا در ثبت اطلاعات: '+error.message+
 
- }finally{
-
-  btn.disabled=false;
+   ' | ممکن است ورود کاربر یا دسترسی ثبت لازم باشد.';
 
  }
 
