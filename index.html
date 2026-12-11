@@ -90,6 +90,24 @@ textarea{min-height:90px}
 
 .story-note{font-size:12px;line-height:2;color:#697386}
 
+.number-words{
+
+display:block;
+
+color:#98752f;
+
+font-size:12px;
+
+line-height:2;
+
+margin-top:6px;
+
+min-height:24px;
+
+font-weight:bold;
+
+}
+
 footer{background:#101b32;color:white;text-align:center;padding:25px;margin-top:40px;line-height:2}
 
 footer span{color:#d5b36a}
@@ -214,7 +232,27 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>عنوان آگهی</label><input required></div>
 
-      <div class="field"><label>نوع ملک</label><select required><option value="">انتخاب کنید</option><option>آپارتمان</option><option>خانه</option><option>ویلا</option><option>زمین</option><option>مغازه</option></select></div>
+      <div class="field">
+
+        <label>نوع ملک</label>
+
+        <select required>
+
+          <option value="">انتخاب کنید</option>
+
+          <option>آپارتمان</option>
+
+          <option>خانه</option>
+
+          <option>ویلا</option>
+
+          <option>زمین</option>
+
+          <option>مغازه</option>
+
+        </select>
+
+      </div>
 
       <div class="field"><label>استان</label><input required></div>
 
@@ -230,13 +268,27 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>طبقه</label><input type="number"></div>
 
-      <div class="field"><label>قیمت کل (تومان)</label><input type="number" required></div>
+      <div class="field">
+
+        <label>قیمت کل (تومان)</label>
+
+        <input type="number" id="salePrice" required min="0" oninput="showNumberWords(this)">
+
+        <small class="number-words" id="salePriceWords" aria-live="polite"></small>
+
+      </div>
 
     </div>
 
     <div class="field"><label>توضیحات</label><textarea></textarea></div>
 
-    <div class="form-buttons"><button type="submit">ارسال آگهی</button><button type="button" class="close-btn" onclick="closeForms()">بستن</button></div>
+    <div class="form-buttons">
+
+      <button type="submit">ارسال آگهی</button>
+
+      <button type="button" class="close-btn" onclick="closeForms()">بستن</button>
+
+    </div>
 
   </form>
 
@@ -258,7 +310,23 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>عنوان آگهی</label><input required></div>
 
-      <div class="field"><label>نوع ملک</label><select required><option value="">انتخاب کنید</option><option>آپارتمان</option><option>خانه</option><option>ویلا</option></select></div>
+      <div class="field">
+
+        <label>نوع ملک</label>
+
+        <select required>
+
+          <option value="">انتخاب کنید</option>
+
+          <option>آپارتمان</option>
+
+          <option>خانه</option>
+
+          <option>ویلا</option>
+
+        </select>
+
+      </div>
 
       <div class="field"><label>استان</label><input required></div>
 
@@ -270,15 +338,37 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>تعداد خواب</label><input type="number"></div>
 
-      <div class="field"><label>مبلغ رهن (تومان)</label><input type="number"></div>
+      <div class="field">
 
-      <div class="field"><label>اجاره ماهانه (تومان)</label><input type="number"></div>
+        <label>مبلغ رهن (تومان)</label>
+
+        <input type="number" id="rentDeposit" min="0" oninput="showNumberWords(this)">
+
+        <small class="number-words" id="rentDepositWords" aria-live="polite"></small>
+
+      </div>
+
+      <div class="field">
+
+        <label>اجاره ماهانه (تومان)</label>
+
+        <input type="number" id="rentMonthly" min="0" oninput="showNumberWords(this)">
+
+        <small class="number-words" id="rentMonthlyWords" aria-live="polite"></small>
+
+      </div>
 
     </div>
 
     <div class="field"><label>توضیحات</label><textarea></textarea></div>
 
-    <div class="form-buttons"><button type="submit">ارسال آگهی</button><button type="button" class="close-btn" onclick="closeForms()">بستن</button></div>
+    <div class="form-buttons">
+
+      <button type="submit">ارسال آگهی</button>
+
+      <button type="button" class="close-btn" onclick="closeForms()">بستن</button>
+
+    </div>
 
   </form>
 
@@ -300,7 +390,19 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>عنوان آگهی</label><input required></div>
 
-      <div class="field"><label>نوع معامله</label><select><option>فروش</option><option>اجاره</option></select></div>
+      <div class="field">
+
+        <label>نوع معامله</label>
+
+        <select>
+
+          <option>فروش</option>
+
+          <option>اجاره</option>
+
+        </select>
+
+      </div>
 
       <div class="field"><label>استان</label><input required></div>
 
@@ -320,7 +422,13 @@ footer span{color:#d5b36a}
 
     <div class="field"><label>توضیحات</label><textarea></textarea></div>
 
-    <div class="form-buttons"><button type="submit">ارسال آگهی</button><button type="button" class="close-btn" onclick="closeForms()">بستن</button></div>
+    <div class="form-buttons">
+
+      <button type="submit">ارسال آگهی</button>
+
+      <button type="button" class="close-btn" onclick="closeForms()">بستن</button>
+
+    </div>
 
   </form>
 
@@ -446,21 +554,43 @@ footer span{color:#d5b36a}
 
         <div class="field"><label>محله مورد نظر</label><input name="neighborhood" maxlength="100"></div>
 
-        <div class="field"><label>نوع ملک</label>
+        <div class="field">
+
+          <label>نوع ملک</label>
 
           <select name="property_type" required>
 
-            <option value="">انتخاب کنید</option><option>آپارتمان</option><option>خانه</option><option>ویلا</option><option>زمین</option><option>مغازه</option><option>اداری</option>
+            <option value="">انتخاب کنید</option>
+
+            <option>آپارتمان</option>
+
+            <option>خانه</option>
+
+            <option>ویلا</option>
+
+            <option>زمین</option>
+
+            <option>مغازه</option>
+
+            <option>اداری</option>
 
           </select>
 
         </div>
 
-        <div class="field"><label>نوع درخواست</label>
+        <div class="field">
+
+          <label>نوع درخواست</label>
 
           <select name="transaction_type" required>
 
-            <option value="">انتخاب کنید</option><option value="خرید">خرید</option><option value="رهن">رهن</option><option value="اجاره">اجاره</option>
+            <option value="">انتخاب کنید</option>
+
+            <option value="خرید">خرید</option>
+
+            <option value="رهن">رهن</option>
+
+            <option value="اجاره">اجاره</option>
 
           </select>
 
@@ -474,9 +604,23 @@ footer span{color:#d5b36a}
 
         <div class="field"><label>حداکثر متراژ</label><input type="number" name="max_area" min="0"></div>
 
-        <div class="field"><label>تعداد خواب</label>
+        <div class="field">
 
-          <select name="bedrooms"><option value="0">مهم نیست</option><option value="1">۱ خواب</option><option value="2">۲ خواب</option><option value="3">۳ خواب</option><option value="4">۴ خواب یا بیشتر</option></select>
+          <label>تعداد خواب</label>
+
+          <select name="bedrooms">
+
+            <option value="0">مهم نیست</option>
+
+            <option value="1">۱ خواب</option>
+
+            <option value="2">۲ خواب</option>
+
+            <option value="3">۳ خواب</option>
+
+            <option value="4">۴ خواب یا بیشتر</option>
+
+          </select>
 
         </div>
 
@@ -498,7 +642,11 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>توضیحات بیشتر</label><textarea name="description" maxlength="1000"></textarea></div>
 
-      <div class="form-buttons"><button type="submit" id="buyerSubmit">ثبت درخواست خریدار</button></div>
+      <div class="form-buttons">
+
+        <button type="submit" id="buyerSubmit">ثبت درخواست خریدار</button>
+
+      </div>
 
       <div id="buyerMessage" aria-live="polite"></div>
 
@@ -609,6 +757,146 @@ function previewStory(event){
   reader.readAsDataURL(file);
 
 }
+
+/* تبدیل عدد به حروف فارسی */
+
+function numberToPersianWords(value){
+
+  let number=Math.floor(Number(value));
+
+  if(!Number.isFinite(number)||number<0||number>999999999999999){
+
+    return "";
+
+  }
+
+  if(number===0)return "صفر";
+
+  const ones=[
+
+    "","یک","دو","سه","چهار","پنج","شش","هفت","هشت","نه"
+
+  ];
+
+  const teens=[
+
+    "ده","یازده","دوازده","سیزده","چهارده",
+
+    "پانزده","شانزده","هفده","هجده","نوزده"
+
+  ];
+
+  const tens=[
+
+    "","","بیست","سی","چهل","پنجاه",
+
+    "شصت","هفتاد","هشتاد","نود"
+
+  ];
+
+  const hundreds=[
+
+    "","یکصد","دویست","سیصد","چهارصد",
+
+    "پانصد","ششصد","هفتصد","هشتصد","نهصد"
+
+  ];
+
+  const scales=[
+
+    "","هزار","میلیون","میلیارد","تریلیون"
+
+  ];
+
+  function threeDigits(num){
+
+    const parts=[];
+
+    const h=Math.floor(num/100);
+
+    const rest=num%100;
+
+    if(h)parts.push(hundreds[h]);
+
+    if(rest>=10&&rest<20){
+
+      parts.push(teens[rest-10]);
+
+    }else{
+
+      const t=Math.floor(rest/10);
+
+      const o=rest%10;
+
+      if(t)parts.push(tens[t]);
+
+      if(o)parts.push(ones[o]);
+
+    }
+
+    return parts.join(" و ");
+
+  }
+
+  const groups=[];
+
+  let groupIndex=0;
+
+  while(number>0){
+
+    const chunk=number%1000;
+
+    if(chunk){
+
+      let part=threeDigits(chunk);
+
+      if(scales[groupIndex]){
+
+        part+=" "+scales[groupIndex];
+
+      }
+
+      groups.unshift(part);
+
+    }
+
+    number=Math.floor(number/1000);
+
+    groupIndex++;
+
+  }
+
+  return groups.join(" و ");
+
+}
+
+function showNumberWords(input){
+
+  const output=document.getElementById(input.id+"Words");
+
+  if(!output)return;
+
+  const value=input.value.trim();
+
+  if(value===""){
+
+    output.textContent="";
+
+    return;
+
+  }
+
+  const words=numberToPersianWords(value);
+
+  output.textContent=words
+
+    ?words+" تومان"
+
+    :"عدد معتبر وارد کنید.";
+
+}
+
+/* ثبت درخواست خریدار در Appwrite */
 
 document.getElementById("buyerForm").addEventListener("submit",async function(event){
 
@@ -724,7 +1012,13 @@ document.getElementById("buyerForm").addEventListener("submit",async function(ev
 
         },
 
-        body:JSON.stringify({rowId:"unique()",data:data})
+        body:JSON.stringify({
+
+          rowId:"unique()",
+
+          data:data
+
+        })
 
       }
 
@@ -732,7 +1026,11 @@ document.getElementById("buyerForm").addEventListener("submit",async function(ev
 
     const result=await response.json();
 
-    if(!response.ok)throw new Error(result.message||"خطا در ثبت درخواست");
+    if(!response.ok){
+
+      throw new Error(result.message||"خطا در ثبت درخواست");
+
+    }
 
     message.textContent="درخواست شما ثبت شد. ارم هوم برای پیگیری با شما تماس می‌گیرد.";
 
