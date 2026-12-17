@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 
 <html lang="fa" dir="rtl">
@@ -94,8 +92,6 @@ textarea{min-height:90px}
 
 .number-words{display:block;color:#98752f;font-size:12px;line-height:2;margin-top:6px;min-height:24px;font-weight:bold}
 
-/* پنل اشتراک */
-
 .subscription-card{background:white;border:1px solid #e1e5ed;border-radius:15px;padding:22px;text-align:center;box-shadow:0 5px 18px #17243b12}
 
 .subscription-card h3{margin-top:8px;color:#172944}
@@ -178,8 +174,6 @@ footer span{color:#d5b36a}
 
 <main class="container">
 
-<!-- پنل ثبت ملک -->
-
 <section id="panels">
 
   <div class="section-title">
@@ -244,8 +238,6 @@ footer span{color:#d5b36a}
 
 </section>
 
-<!-- فرم فروش -->
-
 <section class="form-area" id="saleForm">
 
   <h2>ثبت ملک برای فروش</h2>
@@ -260,19 +252,7 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>عنوان آگهی</label><input required></div>
 
-      <div class="field">
-
-        <label>نوع ملک</label>
-
-        <select required>
-
-          <option value="">انتخاب کنید</option>
-
-          <option>آپارتمان</option><option>خانه</option><option>ویلا</option><option>زمین</option><option>مغازه</option>
-
-        </select>
-
-      </div>
+      <div class="field"><label>نوع ملک</label><select required><option value="">انتخاب کنید</option><option>آپارتمان</option><option>خانه</option><option>ویلا</option><option>زمین</option><option>مغازه</option></select></div>
 
       <div class="field"><label>استان</label><input required></div>
 
@@ -288,15 +268,7 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>طبقه</label><input type="number"></div>
 
-      <div class="field">
-
-        <label>قیمت کل (تومان)</label>
-
-        <input type="number" id="salePrice" required min="0" oninput="showNumberWords(this)">
-
-        <small class="number-words" id="salePriceWords" aria-live="polite"></small>
-
-      </div>
+      <div class="field"><label>قیمت کل (تومان)</label><input type="number" id="salePrice" required min="0" oninput="showNumberWords(this)"><small class="number-words" id="salePriceWords" aria-live="polite"></small></div>
 
     </div>
 
@@ -313,8 +285,6 @@ footer span{color:#d5b36a}
   </form>
 
 </section>
-
-<!-- فرم رهن و اجاره -->
 
 <section class="form-area" id="rentForm">
 
@@ -330,19 +300,7 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>عنوان آگهی</label><input required></div>
 
-      <div class="field">
-
-        <label>نوع ملک</label>
-
-        <select required>
-
-          <option value="">انتخاب کنید</option>
-
-          <option>آپارتمان</option><option>خانه</option><option>ویلا</option>
-
-        </select>
-
-      </div>
+      <div class="field"><label>نوع ملک</label><select required><option value="">انتخاب کنید</option><option>آپارتمان</option><option>خانه</option><option>ویلا</option></select></div>
 
       <div class="field"><label>استان</label><input required></div>
 
@@ -354,25 +312,9 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>تعداد خواب</label><input type="number"></div>
 
-      <div class="field">
+      <div class="field"><label>مبلغ رهن (تومان)</label><input type="number" id="rentDeposit" min="0" oninput="showNumberWords(this)"><small class="number-words" id="rentDepositWords" aria-live="polite"></small></div>
 
-        <label>مبلغ رهن (تومان)</label>
-
-        <input type="number" id="rentDeposit" min="0" oninput="showNumberWords(this)">
-
-        <small class="number-words" id="rentDepositWords" aria-live="polite"></small>
-
-      </div>
-
-      <div class="field">
-
-        <label>اجاره ماهانه (تومان)</label>
-
-        <input type="number" id="rentMonthly" min="0" oninput="showNumberWords(this)">
-
-        <small class="number-words" id="rentMonthlyWords" aria-live="polite"></small>
-
-      </div>
+      <div class="field"><label>اجاره ماهانه (تومان)</label><input type="number" id="rentMonthly" min="0" oninput="showNumberWords(this)"><small class="number-words" id="rentMonthlyWords" aria-live="polite"></small></div>
 
     </div>
 
@@ -390,8 +332,6 @@ footer span{color:#d5b36a}
 
 </section>
 
-<!-- فرم اداری -->
-
 <section class="form-area" id="officeForm">
 
   <h2>ثبت دفتر کاری و اداری</h2>
@@ -406,13 +346,7 @@ footer span{color:#d5b36a}
 
       <div class="field"><label>عنوان آگهی</label><input required></div>
 
-      <div class="field">
-
-        <label>نوع معامله</label>
-
-        <select><option>فروش</option><option>اجاره</option></select>
-
-      </div>
+      <div class="field"><label>نوع معامله</label><select><option>فروش</option><option>اجاره</option></select></div>
 
       <div class="field"><label>استان</label><input required></div>
 
@@ -443,8 +377,6 @@ footer span{color:#d5b36a}
   </form>
 
 </section>
-
-<!-- استوری مشاوران -->
 
 <section id="stories" style="margin-top:38px">
 
@@ -492,35 +424,13 @@ footer span{color:#d5b36a}
 
     <p class="story-note">انتشار واقعی پس از ورود و تأیید حساب مشاور فعال می‌شود.</p>
 
-    <div class="field">
+    <div class="field"><label>انتخاب عکس ملک</label><input type="file" id="storyImage" accept="image/*" onchange="previewStory(event)"></div>
 
-      <label>انتخاب عکس ملک</label>
+    <div class="field"><label>عنوان استوری</label><input id="storyTitle" placeholder="مثلاً آپارتمان ۹۰ متری جنت‌آباد"></div>
 
-      <input type="file" id="storyImage" accept="image/*" onchange="previewStory(event)">
+    <div class="field"><label>توضیحات کوتاه</label><textarea id="storyDescription" placeholder="متراژ، خواب، قیمت و محله"></textarea></div>
 
-    </div>
-
-    <div class="field">
-
-      <label>عنوان استوری</label>
-
-      <input id="storyTitle" placeholder="مثلاً آپارتمان ۹۰ متری جنت‌آباد">
-
-    </div>
-
-    <div class="field">
-
-      <label>توضیحات کوتاه</label>
-
-      <textarea id="storyDescription" placeholder="متراژ، خواب، قیمت و محله"></textarea>
-
-    </div>
-
-    <div class="story-preview" id="storyPreview">
-
-      <img id="storyPreviewImage" alt="پیش‌نمایش عکس استوری">
-
-    </div>
+    <div class="story-preview" id="storyPreview"><img id="storyPreviewImage" alt="پیش‌نمایش عکس استوری"></div>
 
     <div class="form-buttons">
 
@@ -535,8 +445,6 @@ footer span{color:#d5b36a}
   </div>
 
 </section>
-
-<!-- پنل خرید اشتراک -->
 
 <section id="subscriptions" style="margin-top:40px">
 
@@ -644,11 +552,7 @@ footer span{color:#d5b36a}
 
     </div>
 
-    <div class="subscription-result" id="subscriptionResult">
-
-      اشتراک رایگان انتخاب شده است.
-
-    </div>
+    <div class="subscription-result" id="subscriptionResult">اشتراک رایگان انتخاب شده است.</div>
 
     <div class="form-buttons">
 
@@ -658,17 +562,11 @@ footer span{color:#d5b36a}
 
     <div id="subscriptionMessage" class="status-message" aria-live="polite"></div>
 
-    <div class="info">
-
-      قیمت‌های این بخش نمونه و قابل تغییر هستند. در این نسخه پرداخت آنلاین و فعال‌سازی خودکار اشتراک هنوز راه‌اندازی نشده است. پس از ثبت درخواست، خرید واقعی انجام نمی‌شود.
-
-    </div>
+    <div class="info">قیمت‌های این بخش نمونه و قابل تغییر هستند. در این نسخه پرداخت آنلاین و فعال‌سازی خودکار اشتراک هنوز راه‌اندازی نشده است. پس از ثبت درخواست، خرید واقعی انجام نمی‌شود.</div>
 
   </div>
 
 </section>
-
-<!-- درخواست خریداران -->
 
 <section id="buyer" style="margin-top:38px">
 
@@ -704,9 +602,17 @@ footer span{color:#d5b36a}
 
             <option value="">انتخاب کنید</option>
 
-            <option>آپارتمان</option><option>خانه</option><option>ویلا</option>
+            <option>آپارتمان</option>
 
-            <option>زمین</option><option>مغازه</option><option>اداری</option>
+            <option>خانه</option>
+
+            <option>ویلا</option>
+
+            <option>زمین</option>
+
+            <option>مغازه</option>
+
+            <option>اداری</option>
 
           </select>
 
@@ -790,11 +696,7 @@ footer span{color:#d5b36a}
 
 </section>
 
-<div class="info">
-
-  توجه: فرم درخواست خریدار برای اتصال به دیتابیس تنظیم شده است. فرم‌های ثبت آگهی و انتشار استوری در این نسخه هنوز آزمایشی هستند.
-
-</div>
+<div class="info">توجه: فرم درخواست خریدار برای اتصال به دیتابیس تنظیم شده است. فرم‌های ثبت آگهی و انتشار استوری در این نسخه هنوز آزمایشی هستند.</div>
 
 <section id="about" class="section-title">
 
@@ -864,9 +766,7 @@ function showAgentNotice(){
 
   form.scrollIntoView({behavior:"smooth"});
 
-  document.getElementById("storyMessage").textContent=
-
-    "برای انتشار واقعی، ابتدا باید حساب مشاور تأیید و بخش ذخیره استوری به سرور متصل شود.";
+  document.getElementById("storyMessage").textContent="برای انتشار واقعی، ابتدا باید حساب مشاور تأیید و بخش ذخیره استوری به سرور متصل شود.";
 
 }
 
@@ -897,8 +797,6 @@ function previewStory(event){
   reader.readAsDataURL(file);
 
 }
-
-/* تبدیل عدد به حروف فارسی */
 
 function numberToPersianWords(value){
 
@@ -998,43 +896,21 @@ function showNumberWords(input){
 
 }
 
-/* مدیریت پنل اشتراک */
+const planPrices={free:0,silver:299000,gold:599000};
 
-const planPrices={
-
-  free:0,
-
-  silver:299000,
-
-  gold:599000
-
-};
-
-const planNames={
-
-  free:"رایگان",
-
-  silver:"نقره‌ای",
-
-  gold:"طلایی"
-
-};
+const planNames={free:"رایگان",silver:"نقره‌ای",gold:"طلایی"};
 
 let selectedPlan="free";
 
 function selectPlan(plan){
 
-  if(!planPrices.hasOwnProperty(plan))return;
+  if(!Object.prototype.hasOwnProperty.call(planPrices,plan))return;
 
   selectedPlan=plan;
 
   document.getElementById("subscriptionPlan").value=plan;
 
-  document.querySelectorAll(".subscription-card").forEach(card=>{
-
-    card.classList.remove("selected");
-
-  });
+  document.querySelectorAll(".subscription-card").forEach(card=>card.classList.remove("selected"));
 
   const selectedCard=document.getElementById("plan-"+plan);
 
@@ -1084,9 +960,7 @@ function calculateSubscription(){
 
   }else{
 
-    result=
-
-      "<strong>اشتراک "+planNames[plan]+"</strong><br>"+
+    result="<strong>اشتراک "+planNames[plan]+"</strong><br>"+
 
       "مدت: "+duration.toLocaleString("fa-IR")+" ماه<br>"+
 
@@ -1128,21 +1002,259 @@ function requestSubscription(){
 
   const finalPrice=total-(total*discount/100);
 
-  message.textContent=
-
-    "درخواست آزمایشی شما برای اشتراک "+planNames[plan]+
+  message.textContent="درخواست آزمایشی شما برای اشتراک "+planNames[plan]+
 
     " به مدت "+duration+" ماه ثبت نمایشی شد. مبلغ محاسبه‌شده: "+
 
-    formatToman(finalPrice)+
-
-    ". هنوز پرداختی انجام نشده و اشتراک فعال نشده است.";
+    formatToman(finalPrice)+". هنوز پرداختی انجام نشده و اشتراک فعال نشده است.";
 
 }
 
-/* محاسبه اولیه اشتراک */
-
 calculateSubscription();
+
+/* دریافت اطلاعات استان، شهر، منطقه و محله از Appwrite */
+
+const LOCATION_TABLES={
+
+  provinces:"provinces",
+
+  cities:"City",
+
+  districts:"6b237563003183828ffb",
+
+  neighborhoods:"neighborhoods"
+
+};
+
+async function getLocationRows(tableId){
+
+  const url=`${ENDPOINT}/tablesdb/${DATABASE_ID}/tables/${encodeURIComponent(tableId)}/rows?limit=5000`;
+
+  const response=await fetch(url,{
+
+    headers:{"X-Appwrite-Project":PROJECT_ID}
+
+  });
+
+  const result=await response.json();
+
+  if(!response.ok)throw new Error(result.message||"خطا در دریافت اطلاعات");
+
+  return result.rows||[];
+
+}
+
+function makeLocationSelect(id,placeholder){
+
+  const select=document.createElement("select");
+
+  select.id=id;
+
+  select.innerHTML=`<option value="">${placeholder}</option>`;
+
+  return select;
+
+}
+
+function fillLocationSelect(select,rows,placeholder){
+
+  select.innerHTML=`<option value="">${placeholder}</option>`;
+
+  rows.forEach(row=>{
+
+    const option=document.createElement("option");
+
+    option.value=row.$id;
+
+    option.textContent=row.name;
+
+    select.appendChild(option);
+
+  });
+
+  select.disabled=rows.length===0;
+
+}
+
+async function setupPropertyLocations(){
+
+  const formIds=["saleForm","rentForm","officeForm"];
+
+  try{
+
+    const [provinces,cities,districts,neighborhoods]=await Promise.all([
+
+      getLocationRows(LOCATION_TABLES.provinces),
+
+      getLocationRows(LOCATION_TABLES.cities),
+
+      getLocationRows(LOCATION_TABLES.districts),
+
+      getLocationRows(LOCATION_TABLES.neighborhoods)
+
+    ]);
+
+    formIds.forEach(formId=>{
+
+      const form=document.getElementById(formId);
+
+      if(!form)return;
+
+      const fields=[...form.querySelectorAll(".field")];
+
+      const provinceField=fields.find(f=>f.querySelector("label")?.textContent.trim()==="استان");
+
+      const cityField=fields.find(f=>f.querySelector("label")?.textContent.trim()==="شهر");
+
+      const neighborhoodField=fields.find(f=>f.querySelector("label")?.textContent.trim()==="محله");
+
+      if(!provinceField||!cityField||!neighborhoodField)return;
+
+      const province=makeLocationSelect(formId+"_province","انتخاب استان");
+
+      const city=makeLocationSelect(formId+"_city","ابتدا استان را انتخاب کنید");
+
+      const district=makeLocationSelect(formId+"_district","ابتدا شهر را انتخاب کنید");
+
+      const neighborhood=makeLocationSelect(formId+"_neighborhood","ابتدا شهر یا منطقه را انتخاب کنید");
+
+      province.required=true;
+
+      city.required=true;
+
+      provinceField.replaceChildren(
+
+        Object.assign(document.createElement("label"),{textContent:"استان"}),
+
+        province
+
+      );
+
+      cityField.replaceChildren(
+
+        Object.assign(document.createElement("label"),{textContent:"شهر"}),
+
+        city
+
+      );
+
+      const districtField=document.createElement("div");
+
+      districtField.className="field";
+
+      districtField.append(
+
+        Object.assign(document.createElement("label"),{textContent:"منطقه"}),
+
+        district
+
+      );
+
+      cityField.after(districtField);
+
+      neighborhoodField.replaceChildren(
+
+        Object.assign(document.createElement("label"),{textContent:"محله"}),
+
+        neighborhood
+
+      );
+
+      fillLocationSelect(
+
+        province,
+
+        provinces.filter(x=>x.is_active!==false),
+
+        "انتخاب استان"
+
+      );
+
+      province.addEventListener("change",()=>{
+
+        const selectedCities=cities.filter(
+
+          x=>x.province_id===province.value&&x.is_active!==false
+
+        );
+
+        fillLocationSelect(city,selectedCities,"انتخاب شهر");
+
+        fillLocationSelect(district,[],"ابتدا شهر را انتخاب کنید");
+
+        fillLocationSelect(neighborhood,[],"ابتدا شهر را انتخاب کنید");
+
+      });
+
+      city.addEventListener("change",()=>{
+
+        const selectedDistricts=districts.filter(
+
+          x=>x.city_id===city.value&&x.is_active!==false
+
+        );
+
+        fillLocationSelect(
+
+          district,
+
+          selectedDistricts,
+
+          selectedDistricts.length?"انتخاب منطقه":"برای این شهر منطقه ثبت نشده است"
+
+        );
+
+        const cityNeighborhoods=neighborhoods.filter(
+
+          x=>x.city_id===city.value&&!x.district_id&&x.is_active!==false
+
+        );
+
+        fillLocationSelect(neighborhood,cityNeighborhoods,"انتخاب محله");
+
+      });
+
+      district.addEventListener("change",()=>{
+
+        if(!district.value){
+
+          const cityNeighborhoods=neighborhoods.filter(
+
+            x=>x.city_id===city.value&&!x.district_id&&x.is_active!==false
+
+          );
+
+          fillLocationSelect(neighborhood,cityNeighborhoods,"انتخاب محله");
+
+          return;
+
+        }
+
+        const selectedNeighborhoods=neighborhoods.filter(
+
+          x=>x.district_id===district.value&&x.is_active!==false
+
+        );
+
+        fillLocationSelect(neighborhood,selectedNeighborhoods,"انتخاب محله");
+
+      });
+
+    });
+
+    console.log("اطلاعات موقعیت مکانی دریافت شد.");
+
+  }catch(error){
+
+    console.error("خطای موقعیت مکانی:",error);
+
+    alert("دریافت استان‌ها ناموفق بود. لطفاً مجوز خواندن جدول‌های مکان در Appwrite بررسی شود.");
+
+  }
+
+}
+
+setupPropertyLocations();
 
 /* ثبت درخواست خریدار در Appwrite */
 
@@ -1260,13 +1372,7 @@ document.getElementById("buyerForm").addEventListener("submit",async function(ev
 
         },
 
-        body:JSON.stringify({
-
-          rowId:"unique()",
-
-          data:data
-
-        })
+        body:JSON.stringify({rowId:"unique()",data:data})
 
       }
 
@@ -1274,11 +1380,7 @@ document.getElementById("buyerForm").addEventListener("submit",async function(ev
 
     const result=await response.json();
 
-    if(!response.ok){
-
-      throw new Error(result.message||"خطا در ثبت درخواست");
-
-    }
+    if(!response.ok)throw new Error(result.message||"خطا در ثبت درخواست");
 
     message.textContent="درخواست شما ثبت شد. ارم هوم برای پیگیری با شما تماس می‌گیرد.";
 
