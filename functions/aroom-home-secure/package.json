@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "main": "functions/main.js",
+  "main": "src/main.js",
   "dependencies": {
     "node-appwrite": "^20.0.0"
   }
