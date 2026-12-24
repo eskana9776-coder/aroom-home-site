@@ -92,6 +92,8 @@ textarea{min-height:100px}
 
 footer{background:var(--navy);color:white;text-align:center;padding:25px;margin-top:30px;line-height:2}
 
+select:disabled{background:#eef1f5;color:#8791a2}
+
 @media(max-width:600px){
 
 .header-inner{justify-content:center}
@@ -292,6 +294,14 @@ main{padding:10px}
 
 <input type="hidden" id="editingAdId">
 
+<input type="hidden" name="province_id" id="provinceId">
+
+<input type="hidden" name="city_id" id="cityId">
+
+<input type="hidden" name="district_id" id="districtId">
+
+<input type="hidden" name="neighborhood_id" id="neighborhoodId">
+
 <div class="formgrid">
 
 <div>
@@ -316,13 +326,61 @@ main{padding:10px}
 
 <div><label>عنوان آگهی</label><input name="title" required></div>
 
-<div><label>استان</label><input name="province" required placeholder="نام استان"></div>
+<div>
 
-<div><label>شهر</label><input name="city" required placeholder="نام شهر"></div>
+<label>استان</label>
 
-<div><label>منطقه</label><input name="district" placeholder="منطقه"></div>
+<select id="provinceSelect" required>
 
-<div><label>محله</label><input name="neighborhood" placeholder="محله"></div>
+<option value="">در حال دریافت استان‌ها...</option>
+
+</select>
+
+<input type="hidden" name="province" id="provinceName">
+
+</div>
+
+<div>
+
+<label>شهر</label>
+
+<select id="citySelect" required disabled>
+
+<option value="">ابتدا استان را انتخاب کنید</option>
+
+</select>
+
+<input type="hidden" name="city" id="cityName">
+
+</div>
+
+<div>
+
+<label>منطقه</label>
+
+<select id="districtSelect" disabled>
+
+<option value="">ابتدا شهر را انتخاب کنید</option>
+
+</select>
+
+<input type="hidden" name="district" id="districtName">
+
+</div>
+
+<div>
+
+<label>محله</label>
+
+<select id="neighborhoodSelect" disabled>
+
+<option value="">ابتدا منطقه را انتخاب کنید</option>
+
+</select>
+
+<input type="hidden" name="neighborhood" id="neighborhoodName">
+
+</div>
 
 <div>
 
@@ -388,29 +446,15 @@ main{padding:10px}
 
 </div>
 
-<div class="full">
+<div><label>عرض جغرافیایی</label><input name="latitude" placeholder="Latitude"></div>
 
-<label>عرض جغرافیایی</label>
-
-<input name="latitude" placeholder="Latitude">
+<div><label>طول جغرافیایی</label><input name="longitude" placeholder="Longitude"></div>
 
 </div>
 
-<div class="full">
+<div class="note" id="locationStatus">
 
-<label>طول جغرافیایی</label>
-
-<input name="longitude" placeholder="Longitude">
-
-</div>
-
-</div>
-
-<div class="note">
-
-این نسخه اطلاعات را روی همین دستگاه ذخیره می‌کند.
-
-ثبت عمومی و اتصال سرور هنوز فعال نشده است.
+اطلاعات موقعیت از جداول عمومی Appwrite خوانده می‌شود. برای نمایش اطلاعات، دسترسی خواندن عمومی جداول باید فعال باشد. پیش‌نویس آگهی فعلاً روی همین دستگاه ذخیره می‌شود.
 
 </div>
 
@@ -592,15 +636,35 @@ AROOM HOME | ارم هوم<br>
 
 const $=id=>document.getElementById(id);
 
+const ENDPOINT="https://fra.cloud.appwrite.io/v1";
+
+const PROJECT_ID="6b096caa001045095859";
+
+const DATABASE_ID="6b096e3300184a3fe564";
+
+const TABLES={
+
+provinces:"provinces",
+
+cities:"City",
+
+districts:"6b237563003183828ffb",
+
+neighborhoods:"neighborhoods"
+
+};
+
+let provinces=[],cities=[],districts=[],neighborhoods=[];
+
 function readData(key){
 
 try{
 
-const value=JSON.parse(localStorage.getItem(key)||"[]");
+const v=JSON.parse(localStorage.getItem(key)||"[]");
 
-return Array.isArray(value)?value:[];
+return Array.isArray(v)?v:[];
 
-}catch(e){return [];}
+}catch(e){return []}
 
 }
 
@@ -640,7 +704,229 @@ b.addEventListener("click",()=>showPage(b.dataset.page));
 
 });
 
-/* اصلاح شده: ابتدا صفحه ثبت آگهی نمایش داده می‌شود */
+async function fetchRows(tableId){
+
+let all=[],offset=0,limit=100;
+
+while(true){
+
+const url=`${ENDPOINT}/tablesdb/${DATABASE_ID}/tables/${encodeURIComponent(tableId)}/rows?limit=${limit}&offset=${offset}`;
+
+const response=await fetch(url,{
+
+headers:{"X-Appwrite-Project":PROJECT_ID}
+
+});
+
+if(!response.ok)throw new Error(`خطای دریافت جدول ${tableId}: ${response.status}`);
+
+const result=await response.json();
+
+const rows=result.rows||[];
+
+all=all.concat(rows);
+
+if(rows.length<limit)break;
+
+offset+=limit;
+
+}
+
+return all;
+
+}
+
+function activeRows(rows){
+
+return rows.filter(r=>r.is_active!==false);
+
+}
+
+function optionList(select,rows,placeholder){
+
+select.innerHTML=`<option value="">${placeholder}</option>`;
+
+rows.forEach(r=>{
+
+const op=document.createElement("option");
+
+op.value=r.$id;
+
+op.textContent=r.name||"بدون نام";
+
+select.appendChild(op);
+
+});
+
+select.disabled=rows.length===0;
+
+}
+
+async function loadLocations(){
+
+$("locationStatus").textContent="در حال دریافت استان‌ها، شهرها، مناطق و محله‌ها از Appwrite...";
+
+try{
+
+[provinces,cities,districts,neighborhoods]=await Promise.all([
+
+fetchRows(TABLES.provinces),
+
+fetchRows(TABLES.cities),
+
+fetchRows(TABLES.districts),
+
+fetchRows(TABLES.neighborhoods)
+
+]);
+
+provinces=activeRows(provinces);
+
+cities=activeRows(cities);
+
+districts=activeRows(districts);
+
+neighborhoods=activeRows(neighborhoods);
+
+optionList($("provinceSelect"),provinces,"استان را انتخاب کنید");
+
+$("locationStatus").textContent=
+
+`اطلاعات موقعیت دریافت شد: ${provinces.length} استان، ${cities.length} شهر، ${districts.length} منطقه و ${neighborhoods.length} محله.`;
+
+}catch(err){
+
+$("provinceSelect").innerHTML='<option value="">دریافت استان‌ها ناموفق بود</option>';
+
+$("locationStatus").textContent=
+
+"خطا در دریافت اطلاعات موقعیت. دسترسی Any با مجوز READ را برای هر چهار جدول فعال کنید و آدرس سایت را دوباره بارگذاری کنید. جزئیات: "+err.message;
+
+}
+
+}
+
+function resetSelect(id,placeholder){
+
+$(id).innerHTML=`<option value="">${placeholder}</option>`;
+
+$(id).disabled=true;
+
+}
+
+$("provinceSelect").addEventListener("change",()=>{
+
+const id=$("provinceSelect").value;
+
+const r=provinces.find(x=>x.$id===id);
+
+$("provinceId").value=id;
+
+$("provinceName").value=r?.name||"";
+
+resetSelect("citySelect","شهر را انتخاب کنید");
+
+resetSelect("districtSelect","ابتدا شهر را انتخاب کنید");
+
+resetSelect("neighborhoodSelect","ابتدا منطقه را انتخاب کنید");
+
+$("cityId").value="";
+
+$("districtId").value="";
+
+$("neighborhoodId").value="";
+
+if(!id)return;
+
+const rows=cities.filter(c=>String(c.province_id||"")===id);
+
+optionList(
+
+$("citySelect"),
+
+rows,
+
+rows.length?"شهر را انتخاب کنید":"برای این استان شهری ثبت نشده است"
+
+);
+
+});
+
+$("citySelect").addEventListener("change",()=>{
+
+const id=$("citySelect").value;
+
+const r=cities.find(x=>x.$id===id);
+
+$("cityId").value=id;
+
+$("cityName").value=r?.name||"";
+
+resetSelect("districtSelect","منطقه را انتخاب کنید");
+
+resetSelect("neighborhoodSelect","ابتدا منطقه را انتخاب کنید");
+
+$("districtId").value="";
+
+$("neighborhoodId").value="";
+
+if(!id)return;
+
+const rows=districts.filter(d=>String(d.city_id||"")===id);
+
+optionList(
+
+$("districtSelect"),
+
+rows,
+
+rows.length?"منطقه را انتخاب کنید":"برای این شهر منطقه‌ای ثبت نشده است"
+
+);
+
+});
+
+$("districtSelect").addEventListener("change",()=>{
+
+const id=$("districtSelect").value;
+
+const r=districts.find(x=>x.$id===id);
+
+$("districtId").value=id;
+
+$("districtName").value=r?.name||"";
+
+resetSelect("neighborhoodSelect","محله را انتخاب کنید");
+
+$("neighborhoodId").value="";
+
+if(!id)return;
+
+const rows=neighborhoods.filter(n=>String(n.district_id||"")===id);
+
+optionList(
+
+$("neighborhoodSelect"),
+
+rows,
+
+rows.length?"محله را انتخاب کنید":"برای این منطقه محله‌ای ثبت نشده است"
+
+);
+
+});
+
+$("neighborhoodSelect").addEventListener("change",()=>{
+
+const id=$("neighborhoodSelect").value;
+
+const r=neighborhoods.find(x=>x.$id===id);
+
+$("neighborhoodId").value=id;
+
+$("neighborhoodName").value=r?.name||"";
+
+});
 
 function openForm(type){
 
@@ -651,6 +937,8 @@ $("listingForm").reset();
 $("editingAdId").value="";
 
 $("listingType").value=type;
+
+resetLocationForm();
 
 setFormType(type);
 
@@ -667,6 +955,26 @@ $("saveListingBtn").textContent="ذخیره پیش‌نویس";
 $("listingForms").classList.remove("hidden");
 
 $("listingForms").scrollIntoView({behavior:"smooth"});
+
+}
+
+function resetLocationForm(){
+
+$("provinceSelect").value="";
+
+resetSelect("citySelect","ابتدا استان را انتخاب کنید");
+
+resetSelect("districtSelect","ابتدا شهر را انتخاب کنید");
+
+resetSelect("neighborhoodSelect","ابتدا منطقه را انتخاب کنید");
+
+[
+
+"provinceId","cityId","districtId","neighborhoodId",
+
+"provinceName","cityName","districtName","neighborhoodName"
+
+].forEach(id=>$(id).value="");
 
 }
 
@@ -694,6 +1002,8 @@ $("listingForm").reset();
 
 $("editingAdId").value="";
 
+resetLocationForm();
+
 $("saveListingBtn").textContent="ذخیره پیش‌نویس";
 
 closeForm();
@@ -707,6 +1017,14 @@ e.preventDefault();
 const form=e.target;
 
 const data=Object.fromEntries(new FormData(form).entries());
+
+if(!data.province_id||!data.city_id){
+
+alert("لطفاً استان و شهر را انتخاب کنید.");
+
+return;
+
+}
 
 const ads=readData("aroom_drafts");
 
@@ -746,6 +1064,8 @@ form.reset();
 
 $("editingAdId").value="";
 
+resetLocationForm();
+
 $("saveListingBtn").textContent="ذخیره پیش‌نویس";
 
 closeForm();
@@ -776,7 +1096,15 @@ function safe(v){
 
 return String(v??"").replace(/[&<>"']/g,c=>({
 
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+"&":"&amp;",
+
+"<":"&lt;",
+
+">":"&gt;",
+
+'"':"&quot;",
+
+"'":"&#39;"
 
 }[c]));
 
@@ -808,7 +1136,9 @@ const ads=readData("aroom_drafts");
 
 $("myAdsCount").textContent=ads.length.toLocaleString("fa-IR");
 
-$("draftCount").textContent=ads.filter(a=>a.status==="draft").length.toLocaleString("fa-IR");
+$("draftCount").textContent=
+
+ads.filter(a=>a.status==="draft").length.toLocaleString("fa-IR");
 
 $("myAdsList").innerHTML=ads.length?ads.map(a=>`
 
@@ -866,6 +1196,8 @@ $("previewContent").innerHTML=`
 
 <p>ثبت‌کننده: ${a.seller_type==="owner"?"مالک":"مشاور املاک"}</p>
 
+<p>استان: ${safe(a.province||"-")}</p>
+
 <p>شهر: ${safe(a.city||"-")}</p>
 
 <p>منطقه: ${safe(a.district||"-")}</p>
@@ -922,7 +1254,7 @@ Object.entries(a).forEach(([key,value])=>{
 
 const field=$("listingForm").elements.namedItem(key);
 
-if(field && key!=="local_id" && key!=="created_at"){
+if(field&&key!=="local_id"&&key!=="created_at"){
 
 field.value=value??"";
 
@@ -934,7 +1266,71 @@ $("listingTitle").textContent="ویرایش آگهی";
 
 $("saveListingBtn").textContent="ذخیره تغییرات";
 
+restoreLocationSelection(a);
+
 $("listingForms").scrollIntoView({behavior:"smooth"});
+
+}
+
+function restoreLocationSelection(a){
+
+if(!a.province_id)return;
+
+$("provinceSelect").value=a.province_id;
+
+$("provinceId").value=a.province_id;
+
+const p=provinces.find(x=>x.$id===a.province_id);
+
+$("provinceName").value=p?.name||a.province||"";
+
+const cityRows=cities.filter(x=>String(x.province_id||"")===a.province_id);
+
+optionList($("citySelect"),cityRows,"شهر را انتخاب کنید");
+
+if(a.city_id){
+
+$("citySelect").value=a.city_id;
+
+$("cityId").value=a.city_id;
+
+const c=cities.find(x=>x.$id===a.city_id);
+
+$("cityName").value=c?.name||a.city||"";
+
+}
+
+const distRows=districts.filter(x=>String(x.city_id||"")===a.city_id);
+
+optionList($("districtSelect"),distRows,"منطقه را انتخاب کنید");
+
+if(a.district_id){
+
+$("districtSelect").value=a.district_id;
+
+$("districtId").value=a.district_id;
+
+const d=districts.find(x=>x.$id===a.district_id);
+
+$("districtName").value=d?.name||a.district||"";
+
+}
+
+const hoodRows=neighborhoods.filter(x=>String(x.district_id||"")===a.district_id);
+
+optionList($("neighborhoodSelect"),hoodRows,"محله را انتخاب کنید");
+
+if(a.neighborhood_id){
+
+$("neighborhoodSelect").value=a.neighborhood_id;
+
+$("neighborhoodId").value=a.neighborhood_id;
+
+const n=neighborhoods.find(x=>x.$id===a.neighborhood_id);
+
+$("neighborhoodName").value=n?.name||a.neighborhood||"";
+
+}
 
 }
 
@@ -942,9 +1338,7 @@ function deleteAd(id){
 
 if(!confirm("آیا از حذف این آگهی مطمئن هستید؟"))return;
 
-const ads=readData("aroom_drafts").filter(a=>Number(a.local_id)!==id);
-
-saveData("aroom_drafts",ads);
+saveData("aroom_drafts",readData("aroom_drafts").filter(a=>Number(a.local_id)!==id));
 
 renderMyAds();
 
@@ -958,9 +1352,9 @@ const q=$("filterText").value.trim().toLowerCase();
 
 const ads=readData("aroom_drafts").filter(a=>
 
-a.status==="published" &&
+a.status==="published"&&
 
-(!type||a.listing_type===type) &&
+(!type||a.listing_type===type)&&
 
 (!q||(a.title||"").toLowerCase().includes(q))
 
@@ -983,6 +1377,8 @@ ads.map(a=>`
 `).join(""):'<div class="empty">هنوز آگهی منتشرشده‌ای وجود ندارد.</div>';
 
 }
+
+loadLocations();
 
 renderMyAds();
 
