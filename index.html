@@ -1,246 +1,1159 @@
+
+
 <!DOCTYPE html>
+
 <html lang="fa" dir="rtl">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <meta name="theme-color" content="#101b32">
+
 <title>AROOM HOME | ارم هوم</title>
+
 <style>
+
 *{box-sizing:border-box}
+
 :root{--navy:#101b32;--gold:#c5a45e}
+
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6fa;color:#17243b}
+
 header{background:var(--navy);color:white;padding:15px;position:sticky;top:0;z-index:10}
+
 .header-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+
 .logo{font-size:22px;font-weight:bold;color:var(--gold)}
+
 .logo small{display:block;color:white;font-size:11px;margin-top:6px}
+
 nav{display:flex;flex-wrap:wrap;gap:6px}
+
 nav button{background:transparent;color:white;border:1px solid #ffffff50;border-radius:8px;padding:9px;font-family:inherit}
+
 nav button.active,nav button:hover{background:var(--gold);color:var(--navy)}
+
 main{max-width:1150px;margin:auto;padding:16px}
+
 .page{display:none}
+
 .page.active{display:block}
+
 .hero{background:linear-gradient(135deg,#101b32,#304568);color:white;text-align:center;padding:45px 20px;border-radius:18px;margin-bottom:20px}
+
 .hero h1{color:var(--gold);font-size:28px}
+
 .hero p{line-height:2}
+
 h2.section{border-right:4px solid var(--gold);padding-right:12px}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+
 .card,.formbox{background:white;border:1px solid #e8ebf0;border-radius:14px;padding:18px;margin-bottom:12px}
+
 .card h3{color:var(--navy)}
+
 .card p{line-height:1.9;color:#657086}
+
 button,.btn{cursor:pointer;font-family:inherit}
+
 .btn{display:inline-block;background:var(--navy);color:white;border:0;border-radius:8px;padding:12px 17px;margin:4px}
+
 .gold{background:var(--gold);color:var(--navy);font-weight:bold}
+
+.danger{background:#a83232;color:white}
+
 label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+
 input,select,textarea{width:100%;padding:12px;border:1px solid #dce1e9;border-radius:8px;font-family:inherit;background:white}
+
 textarea{min-height:100px}
+
 .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+
 .full{grid-column:1/-1}
+
 .hidden{display:none!important}
+
 .note{background:#fff8e8;padding:12px;border-radius:8px;line-height:1.9;font-size:13px;margin:12px 0}
+
 .badge{background:#fff1cf;color:#765719;padding:5px 9px;border-radius:20px;font-size:12px}
+
 .empty{text-align:center;padding:25px;color:#778}
+
+.stats{font-size:27px;color:var(--gold);font-weight:bold}
+
+.ad-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+
+.preview-title{color:var(--navy);border-bottom:1px solid #eee;padding-bottom:10px}
+
 footer{background:var(--navy);color:white;text-align:center;padding:25px;margin-top:30px;line-height:2}
+
 @media(max-width:600px){
+
 .header-inner{justify-content:center}
+
 nav{justify-content:center}
+
 nav button{font-size:11px;padding:8px}
+
 .hero h1{font-size:22px}
+
 main{padding:10px}
+
+.ad-actions .btn{flex:1;font-size:11px;padding:10px 5px}
+
 }
+
 </style>
+
 </head>
+
 <body>
+
 <header>
+
 <div class="header-inner">
-<div class="logo">AROOM HOME<small>ارم هوم | خانه‌ای برای انتخاب بهتر</small></div>
-<nav>
-<button class="active" data-page="home">خانه</button>
-<button data-page="properties">ملک‌ها</button>
-<button data-page="register">ثبت آگهی</button>
-<button data-page="myads">آگهی‌های من</button>
-<button data-page="stories">استوری مشاوران</button>
-<button data-page="subscriptions">اشتراک‌ها</button>
-<button data-page="buyer">درخواست ملک</button>
-<button data-page="about">درباره ما</button>
-</nav>
+
+<div class="logo">AROOM HOME
+
+<small>ارم هوم | خانه‌ای برای انتخاب بهتر</small>
+
 </div>
+
+<nav>
+
+<button class="active" data-page="home">خانه</button>
+
+<button data-page="properties">ملک‌ها</button>
+
+<button data-page="register">ثبت آگهی</button>
+
+<button data-page="myads">آگهی‌های من</button>
+
+<button data-page="stories">استوری مشاوران</button>
+
+<button data-page="subscriptions">اشتراک‌ها</button>
+
+<button data-page="buyer">درخواست ملک</button>
+
+<button data-page="about">درباره ما</button>
+
+</nav>
+
+</div>
+
 </header>
+
 <main>
 
+<!-- خانه -->
+
 <section class="page active" id="home">
+
 <div class="hero">
+
 <h1>به ارم هوم خوش آمدید</h1>
+
 <p>خانه‌ای برای انتخاب بهتر</p>
+
 <p>سامانه معرفی ملک در سراسر ایران</p>
+
 <button class="btn gold" onclick="showPage('register')">ثبت آگهی ملک</button>
+
 </div>
+
 <h2 class="section">خدمات ارم هوم</h2>
+
 <div class="grid">
-<div class="card"><h3>فروش ملک</h3><p>ثبت و معرفی ملک در سراسر ایران</p><button class="btn" onclick="showPage('register')">ثبت آگهی</button></div>
-<div class="card"><h3>رهن و اجاره</h3><p>معرفی فایل‌های رهن و اجاره</p><button class="btn" onclick="showPage('register')">ثبت آگهی</button></div>
-<div class="card"><h3>دفتر کاری و اداری</h3><p>ثبت و معرفی املاک اداری</p><button class="btn" onclick="showPage('register')">ثبت آگهی</button></div>
-<div class="card"><h3>درخواست ملک</h3><p>نیاز ملکی خود را ثبت کنید</p><button class="btn" onclick="showPage('buyer')">ثبت درخواست</button></div>
+
+<div class="card">
+
+<h3>فروش ملک</h3>
+
+<p>ثبت و معرفی ملک در سراسر ایران</p>
+
+<button class="btn" onclick="openForm('sale')">ثبت آگهی</button>
+
 </div>
+
+<div class="card">
+
+<h3>رهن و اجاره</h3>
+
+<p>معرفی فایل‌های رهن و اجاره</p>
+
+<button class="btn" onclick="openForm('rent')">ثبت آگهی</button>
+
+</div>
+
+<div class="card">
+
+<h3>دفتر کاری و اداری</h3>
+
+<p>ثبت و معرفی املاک اداری</p>
+
+<button class="btn" onclick="openForm('office')">ثبت آگهی</button>
+
+</div>
+
+<div class="card">
+
+<h3>درخواست ملک</h3>
+
+<p>نیاز ملکی خود را ثبت کنید</p>
+
+<button class="btn" onclick="showPage('buyer')">ثبت درخواست</button>
+
+</div>
+
+</div>
+
 </section>
+
+<!-- ملک ها -->
 
 <section class="page" id="properties">
+
 <h2 class="section">جست‌وجوی ملک</h2>
+
 <div class="formbox">
+
 <label>نوع معامله</label>
+
 <select id="filterType">
-<option value="">همه</option><option value="sale">فروش</option><option value="rent">رهن و اجاره</option><option value="office">اداری</option>
+
+<option value="">همه</option>
+
+<option value="sale">فروش</option>
+
+<option value="rent">رهن و اجاره</option>
+
+<option value="office">اداری</option>
+
 </select>
+
 <label>جست‌وجو در عنوان</label>
+
 <input id="filterText" placeholder="عنوان یا نام ملک">
+
 <button class="btn gold" onclick="renderAds()">جست‌وجو</button>
+
 </div>
+
 <div id="publicAds" class="grid"></div>
+
 </section>
+
+<!-- ثبت آگهی -->
 
 <section class="page" id="register">
+
 <h2 class="section">ثبت آگهی ملک</h2>
+
 <div class="grid">
-<div class="card"><h3>فروش ملک</h3><p>ثبت مشخصات ملک برای فروش</p><button class="btn" onclick="openForm('sale')">ورود به فرم</button></div>
-<div class="card"><h3>رهن و اجاره</h3><p>ثبت مشخصات ملک برای اجاره</p><button class="btn" onclick="openForm('rent')">ورود به فرم</button></div>
-<div class="card"><h3>دفتر کاری و اداری</h3><p>ثبت فایل اداری</p><button class="btn" onclick="openForm('office')">ورود به فرم</button></div>
+
+<div class="card">
+
+<h3>فروش ملک</h3>
+
+<p>ثبت مشخصات ملک برای فروش</p>
+
+<button class="btn" onclick="openForm('sale')">ورود به فرم</button>
+
 </div>
+
+<div class="card">
+
+<h3>رهن و اجاره</h3>
+
+<p>ثبت مشخصات ملک برای اجاره</p>
+
+<button class="btn" onclick="openForm('rent')">ورود به فرم</button>
+
+</div>
+
+<div class="card">
+
+<h3>دفتر کاری و اداری</h3>
+
+<p>ثبت فایل اداری</p>
+
+<button class="btn" onclick="openForm('office')">ورود به فرم</button>
+
+</div>
+
+</div>
+
 <div class="formbox hidden" id="listingForms">
+
 <h3 id="listingTitle">فرم ثبت ملک</h3>
+
 <form id="listingForm">
+
 <input type="hidden" name="listing_type" id="listingType">
+
+<input type="hidden" id="editingAdId">
+
 <div class="formgrid">
-<div><label>نوع ثبت‌کننده</label><select name="seller_type" required><option value="">انتخاب کنید</option><option value="owner">مالک</option><option value="agent">مشاور املاک</option></select></div>
-<div><label>نام و نام خانوادگی</label><input name="owner_name" required></div>
-<div><label>شماره تماس</label><input name="phone" type="tel" required></div>
-<div><label>عنوان آگهی</label><input name="title" required></div>
-<div><label>استان</label><input name="province" required placeholder="نام استان"></div>
-<div><label>شهر</label><input name="city" required placeholder="نام شهر"></div>
-<div><label>منطقه</label><input name="district" placeholder="منطقه"></div>
-<div><label>محله</label><input name="neighborhood" placeholder="محله"></div>
-<div><label>نوع ملک</label><select name="property_type" required><option value="">انتخاب کنید</option><option>آپارتمان</option><option>خانه</option><option>ویلا</option><option>مغازه</option><option>زمین</option><option>دفتر اداری</option><option>سایر</option></select></div>
-<div><label>متراژ</label><input name="area" type="number" min="1" required></div>
-<div><label>تعداد خواب</label><input name="bedrooms" type="number" min="0"></div>
-<div><label>سال ساخت</label><input name="year_built" type="number"></div>
-<div id="priceField"><label>قیمت کل (تومان)</label><input name="price" type="number"></div>
-<div id="depositField" class="hidden"><label>ودیعه (تومان)</label><input name="deposit" type="number"></div>
-<div id="rentField" class="hidden"><label>اجاره ماهانه (تومان)</label><input name="monthly_rent" type="number"></div>
-<div class="full"><label>توضیحات ملک</label><textarea name="description"></textarea></div>
-<div class="full"><label>عرض جغرافیایی</label><input name="latitude" id="latitude" placeholder="Latitude"></div>
-<div class="full"><label>طول جغرافیایی</label><input name="longitude" id="longitude" placeholder="Longitude"></div>
+
+<div>
+
+<label>نوع ثبت‌کننده</label>
+
+<select name="seller_type" required>
+
+<option value="">انتخاب کنید</option>
+
+<option value="owner">مالک</option>
+
+<option value="agent">مشاور املاک</option>
+
+</select>
+
 </div>
-<div class="note">این نسخه پیش‌نویس را روی همین دستگاه ذخیره می‌کند. انتشار عمومی و اتصال سرور هنوز فعال نشده است.</div>
-<button class="btn gold" type="submit">ذخیره پیش‌نویس</button>
-<button class="btn" type="button" onclick="closeForm()">بازگشت</button>
+
+<div>
+
+<label>نام و نام خانوادگی</label>
+
+<input name="owner_name" required>
+
+</div>
+
+<div>
+
+<label>شماره تماس</label>
+
+<input name="phone" type="tel" required>
+
+</div>
+
+<div>
+
+<label>عنوان آگهی</label>
+
+<input name="title" required>
+
+</div>
+
+<div>
+
+<label>استان</label>
+
+<input name="province" required placeholder="نام استان">
+
+</div>
+
+<div>
+
+<label>شهر</label>
+
+<input name="city" required placeholder="نام شهر">
+
+</div>
+
+<div>
+
+<label>منطقه</label>
+
+<input name="district" placeholder="منطقه">
+
+</div>
+
+<div>
+
+<label>محله</label>
+
+<input name="neighborhood" placeholder="محله">
+
+</div>
+
+<div>
+
+<label>نوع ملک</label>
+
+<select name="property_type" required>
+
+<option value="">انتخاب کنید</option>
+
+<option>آپارتمان</option>
+
+<option>خانه</option>
+
+<option>ویلا</option>
+
+<option>مغازه</option>
+
+<option>زمین</option>
+
+<option>دفتر اداری</option>
+
+<option>سایر</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>متراژ</label>
+
+<input name="area" type="number" min="1" required>
+
+</div>
+
+<div>
+
+<label>تعداد خواب</label>
+
+<input name="bedrooms" type="number" min="0">
+
+</div>
+
+<div>
+
+<label>سال ساخت</label>
+
+<input name="year_built" type="number">
+
+</div>
+
+<div id="priceField">
+
+<label>قیمت کل (تومان)</label>
+
+<input name="price" type="number" min="0">
+
+</div>
+
+<div id="depositField" class="hidden">
+
+<label>ودیعه (تومان)</label>
+
+<input name="deposit" type="number" min="0">
+
+</div>
+
+<div id="rentField" class="hidden">
+
+<label>اجاره ماهانه (تومان)</label>
+
+<input name="monthly_rent" type="number" min="0">
+
+</div>
+
+<div class="full">
+
+<label>توضیحات ملک</label>
+
+<textarea name="description"></textarea>
+
+</div>
+
+<div class="full">
+
+<label>عرض جغرافیایی</label>
+
+<input name="latitude" placeholder="Latitude">
+
+</div>
+
+<div class="full">
+
+<label>طول جغرافیایی</label>
+
+<input name="longitude" placeholder="Longitude">
+
+</div>
+
+</div>
+
+<div class="note">
+
+این نسخه اطلاعات را روی همین دستگاه ذخیره می‌کند.
+
+ثبت عمومی و اتصال سرور هنوز فعال نشده است.
+
+</div>
+
+<button class="btn gold" type="submit" id="saveListingBtn">ذخیره پیش‌نویس</button>
+
+<button class="btn" type="button" onclick="cancelEdit()">بازگشت</button>
+
 </form>
+
 </div>
+
 </section>
+
+<!-- آگهی های من -->
 
 <section class="page" id="myads">
+
 <h2 class="section">آگهی‌های من</h2>
+
 <div class="grid">
-<div class="card"><h3>افزایش بازدید</h3><p>قابلیت افزایش بازدید آگهی</p></div>
-<div class="card"><h3>نردبان خودکار</h3><p>ارتقای جایگاه آگهی پس از فعال‌سازی</p></div>
-<div class="card"><h3>ارتقای بسته</h3><p>مدیریت اشتراک</p><button class="btn" onclick="showPage('subscriptions')">مشاهده بسته‌ها</button></div>
+
+<div class="card">
+
+<h3>تعداد آگهی‌ها</h3>
+
+<div class="stats" id="myAdsCount">۰</div>
+
+<p>مجموع آگهی‌های ذخیره‌شده</p>
+
 </div>
-<h3>آگهی‌های ذخیره‌شده</h3>
+
+<div class="card">
+
+<h3>آگهی‌های پیش‌نویس</h3>
+
+<div class="stats" id="draftCount">۰</div>
+
+<p>آگهی‌های ذخیره‌شده</p>
+
+</div>
+
+<div class="card">
+
+<h3>مدیریت اشتراک</h3>
+
+<p>مشاهده و ارتقای بسته خدماتی</p>
+
+<button class="btn" onclick="showPage('subscriptions')">مشاهده بسته‌ها</button>
+
+</div>
+
+</div>
+
+<h3>فهرست آگهی‌ها</h3>
+
 <div id="myAdsList" class="grid"></div>
+
+<div id="previewBox" class="formbox hidden">
+
+<h3 class="preview-title">پیش‌نمایش آگهی</h3>
+
+<div id="previewContent"></div>
+
+<button class="btn" onclick="closePreview()">بستن پیش‌نمایش</button>
+
+</div>
+
 </section>
+
+<!-- استوری -->
 
 <section class="page" id="stories">
+
 <h2 class="section">استوری مشاوران</h2>
-<div class="note">انتشار استوری برای مشاوران در نظر گرفته شده است. انتشار عمومی نیازمند اتصال سرور و احراز نقش است.</div>
+
+<div class="note">
+
+انتشار استوری برای مشاوران در نظر گرفته شده است.
+
+انتشار عمومی نیازمند اتصال سرور و احراز نقش است.
+
+</div>
+
 <div class="card">هنوز استوری منتشرشده‌ای وجود ندارد.</div>
+
 </section>
+
+<!-- اشتراک -->
 
 <section class="page" id="subscriptions">
+
 <h2 class="section">اشتراک‌های ارم هوم</h2>
+
 <div class="grid">
-<div class="card"><span class="badge">رایگان</span><h3>بسته پایه</h3><h2>رایگان</h2><p>امکانات پایه</p></div>
-<div class="card"><span class="badge">نقره‌ای</span><h3>بسته نقره‌ای</h3><h2>۲۹۹ هزار تومان</h2><p>امکانات بیشتر معرفی آگهی</p></div>
-<div class="card"><span class="badge">طلایی</span><h3>بسته طلایی</h3><h2>۵۹۹ هزار تومان</h2><p>امکانات ویژه معرفی آگهی</p></div>
+
+<div class="card">
+
+<span class="badge">رایگان</span>
+
+<h3>بسته پایه</h3>
+
+<h2>رایگان</h2>
+
+<p>امکانات پایه</p>
+
 </div>
-<div class="note">پرداخت آنلاین و بررسی رسید هنوز فعال نشده است.</div>
+
+<div class="card">
+
+<span class="badge">نقره‌ای</span>
+
+<h3>بسته نقره‌ای</h3>
+
+<h2>۲۹۹ هزار تومان</h2>
+
+<p>امکانات بیشتر معرفی آگهی</p>
+
+</div>
+
+<div class="card">
+
+<span class="badge">طلایی</span>
+
+<h3>بسته طلایی</h3>
+
+<h2>۵۹۹ هزار تومان</h2>
+
+<p>امکانات ویژه معرفی آگهی</p>
+
+</div>
+
+</div>
+
+<div class="note">
+
+پرداخت آنلاین و بررسی رسید هنوز فعال نشده است.
+
+</div>
+
 </section>
+
+<!-- درخواست ملک -->
 
 <section class="page" id="buyer">
+
 <h2 class="section">درخواست ملک</h2>
+
 <div class="formbox">
+
 <form id="buyerForm">
+
 <div class="formgrid">
-<div><label>نام و نام خانوادگی</label><input name="name" required></div>
-<div><label>شماره تماس</label><input name="phone" type="tel" required></div>
-<div><label>نوع درخواست</label><select name="request_type" required><option value="">انتخاب کنید</option><option>خرید</option><option>رهن</option><option>اجاره</option></select></div>
-<div><label>استان و شهر</label><input name="location" required></div>
-<div><label>بودجه (تومان)</label><input name="budget" type="number"></div>
-<div><label>متراژ موردنظر</label><input name="area" type="number"></div>
-<div class="full"><label>توضیحات</label><textarea name="description"></textarea></div>
+
+<div>
+
+<label>نام و نام خانوادگی</label>
+
+<input name="name" required>
+
 </div>
+
+<div>
+
+<label>شماره تماس</label>
+
+<input name="phone" type="tel" required>
+
+</div>
+
+<div>
+
+<label>نوع درخواست</label>
+
+<select name="request_type" required>
+
+<option value="">انتخاب کنید</option>
+
+<option>خرید</option>
+
+<option>رهن</option>
+
+<option>اجاره</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>استان و شهر</label>
+
+<input name="location" required>
+
+</div>
+
+<div>
+
+<label>بودجه (تومان)</label>
+
+<input name="budget" type="number">
+
+</div>
+
+<div>
+
+<label>متراژ موردنظر</label>
+
+<input name="area" type="number">
+
+</div>
+
+<div class="full">
+
+<label>توضیحات</label>
+
+<textarea name="description"></textarea>
+
+</div>
+
+</div>
+
 <button class="btn gold" type="submit">ذخیره درخواست</button>
+
 </form>
+
 </div>
+
 </section>
 
+<!-- درباره ما -->
+
 <section class="page" id="about">
+
 <h2 class="section">درباره ارم هوم</h2>
-<div class="card"><h3>AROOM HOME</h3><p>سامانه معرفی و جست‌وجوی ملک در سراسر ایران.</p><p>خانه‌ای برای انتخاب بهتر</p><p>مدیریت: آرمین اسکندری</p></div>
+
+<div class="card">
+
+<h3>AROOM HOME</h3>
+
+<p>سامانه معرفی و جست‌وجوی ملک در سراسر ایران.</p>
+
+<p>خانه‌ای برای انتخاب بهتر</p>
+
+<p>مدیریت: آرمین اسکندری</p>
+
+</div>
+
 </section>
 
 </main>
-<footer>AROOM HOME | ارم هوم<br>خانه‌ای برای انتخاب بهتر<br>تمام حقوق محفوظ است.</footer>
+
+<footer>
+
+AROOM HOME | ارم هوم<br>
+
+خانه‌ای برای انتخاب بهتر<br>
+
+تمام حقوق محفوظ است.
+
+</footer>
 
 <script>
+
 "use strict";
+
 const $=id=>document.getElementById(id);
+
+function readData(key){
+
+try{
+
+const value=JSON.parse(localStorage.getItem(key)||"[]");
+
+return Array.isArray(value)?value:[];
+
+}catch(e){
+
+return [];
+
+}
+
+}
+
+function saveData(key,data){
+
+localStorage.setItem(key,JSON.stringify(data));
+
+}
+
 function showPage(id){
+
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-const page=$(id);if(!page)return;
+
+const page=$(id);
+
+if(!page)return;
+
 page.classList.add("active");
+
 const btn=document.querySelector('nav button[data-page="'+id+'"]');
+
 if(btn)btn.classList.add("active");
+
 if(id==="myads")renderMyAds();
+
 if(id==="properties")renderAds();
+
 window.scrollTo(0,0);
+
 }
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+document.querySelectorAll("nav button").forEach(b=>{
+
+b.addEventListener("click",()=>showPage(b.dataset.page));
+
+});
+
 function openForm(type){
+
+$("listingForm").reset();
+
+$("editingAdId").value="";
+
 $("listingType").value=type;
-$("listingTitle").textContent=type==="sale"?"فرم فروش ملک":type==="rent"?"فرم رهن و اجاره":"فرم دفتر اداری";
-$("priceField").classList.toggle("hidden",type==="rent");
-$("depositField").classList.toggle("hidden",type!=="rent");
-$("rentField").classList.toggle("hidden",type!=="rent");
+
+setFormType(type);
+
+$("listingTitle").textContent=
+
+type==="sale"?"فرم فروش ملک":
+
+type==="rent"?"فرم رهن و اجاره":
+
+"فرم دفتر اداری";
+
+$("saveListingBtn").textContent="ذخیره پیش‌نویس";
+
 $("listingForms").classList.remove("hidden");
+
 $("listingForms").scrollIntoView({behavior:"smooth"});
+
 }
-function closeForm(){$("listingForms").classList.add("hidden")}
-function readData(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
-function saveData(key,data){localStorage.setItem(key,JSON.stringify(data))}
+
+function setFormType(type){
+
+$("listingType").value=type;
+
+$("priceField").classList.toggle("hidden",type==="rent");
+
+$("depositField").classList.toggle("hidden",type!=="rent");
+
+$("rentField").classList.toggle("hidden",type!=="rent");
+
+}
+
+function closeForm(){
+
+$("listingForms").classList.add("hidden");
+
+}
+
+function cancelEdit(){
+
+$("listingForm").reset();
+
+$("editingAdId").value="";
+
+$("saveListingBtn").textContent="ذخیره پیش‌نویس";
+
+closeForm();
+
+}
+
 $("listingForm").addEventListener("submit",e=>{
+
 e.preventDefault();
-const data=Object.fromEntries(new FormData(e.target).entries());
-data.local_id=Date.now();data.status="draft";
-const ads=readData("aroom_drafts");ads.unshift(data);saveData("aroom_drafts",ads);
-alert("پیش‌نویس آگهی روی همین دستگاه ذخیره شد؛ هنوز به سرور ارسال نشده است.");
-e.target.reset();closeForm();showPage("myads");
-});
-$("buyerForm").addEventListener("submit",e=>{
-e.preventDefault();
-const data=Object.fromEntries(new FormData(e.target).entries());
-const list=readData("aroom_buyer_drafts");list.unshift({...data,local_id:Date.now()});saveData("aroom_buyer_drafts",list);
-alert("درخواست روی همین دستگاه ذخیره شد؛ هنوز به سرور ارسال نشده است.");e.target.reset();
-});
-function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderMyAds(){
+
+const form=e.target;
+
+const data=Object.fromEntries(new FormData(form).entries());
+
 const ads=readData("aroom_drafts");
-$("myAdsList").innerHTML=ads.length?ads.map(a=>`<div class="card"><span class="badge">پیش‌نویس</span><h3>${safe(a.title||"بدون عنوان")}</h3><p>${safe(a.city||"")} - ${safe(a.neighborhood||"")}</p><p>متراژ: ${safe(a.area||"-")} متر</p><button class="btn" onclick="deleteAd(${Number(a.local_id)})">حذف</button></div>`).join(""):'<div class="empty">هنوز پیش‌نویسی ثبت نشده است.</div>';
+
+const editId=$("editingAdId").value;
+
+if(editId){
+
+const index=ads.findIndex(a=>Number(a.local_id)===Number(editId));
+
+if(index===-1){
+
+alert("آگهی موردنظر پیدا نشد.");
+
+return;
+
 }
-function renderAds(){
-const type=$("filterType").value,q=$("filterText").value.trim().toLowerCase();
-const ads=readData("aroom_drafts").filter(a=>a.status==="published"&&(!type||a.listing_type===type)&&(!q||(a.title||"").toLowerCase().includes(q)));
-$("publicAds").innerHTML=ads.length?ads.map(a=>`<div class="card"><h3>${safe(a.title)}</h3><p>${safe(a.city||"")}</p></div>`).join(""):'<div class="empty">هنوز آگهی منتشرشده‌ای وجود ندارد.</div>';
+
+ads[index]={...ads[index],...data};
+
+}else{
+
+data.local_id=Date.now();
+
+data.status="draft";
+
+data.created_at=new Date().toISOString();
+
+ads.unshift(data);
+
 }
-function deleteAd(id){if(!confirm("پیش‌نویس حذف شود؟"))return;saveData("aroom_drafts",readData("aroom_drafts").filter(a=>Number(a.local_id)!==id));renderMyAds()}
+
+saveData("aroom_drafts",ads);
+
+alert(editId?"تغییرات آگهی ذخیره شد.":"پیش‌نویس آگهی ذخیره شد.");
+
+form.reset();
+
+$("editingAdId").value="";
+
+$("saveListingBtn").textContent="ذخیره پیش‌نویس";
+
+closeForm();
+
+showPage("myads");
+
+});
+
+$("buyerForm").addEventListener("submit",e=>{
+
+e.preventDefault();
+
+const data=Object.fromEntries(new FormData(e.target).entries());
+
+const list=readData("aroom_buyer_drafts");
+
+list.unshift({...data,local_id:Date.now()});
+
+saveData("aroom_buyer_drafts",list);
+
+alert("درخواست روی همین دستگاه ذخیره شد.");
+
+e.target.reset();
+
+});
+
+function safe(v){
+
+return String(v??"").replace(/[&<>"']/g,c=>({
+
+"&":"&amp;",
+
+"<":"&lt;",
+
+">":"&gt;",
+
+'"':"&quot;",
+
+"'":"&#39;"
+
+}[c]));
+
+}
+
+function formatNumber(value){
+
+if(value===undefined||value===null||value==="")return "تعیین نشده";
+
+const n=Number(value);
+
+return Number.isFinite(n)?n.toLocaleString("fa-IR")+" تومان":"تعیین نشده";
+
+}
+
+function transactionName(type){
+
+return type==="sale"?"فروش":
+
+type==="rent"?"رهن و اجاره":
+
+type==="office"?"اداری":"ملک";
+
+}
+
+function renderMyAds(){
+
+const ads=readData("aroom_drafts");
+
+$("myAdsCount").textContent=ads.length.toLocaleString("fa-IR");
+
+$("draftCount").textContent=ads.filter(a=>a.status==="draft").length.toLocaleString("fa-IR");
+
+$("myAdsList").innerHTML=ads.length?ads.map(a=>`
+
+<div class="card">
+
+<span class="badge">پیش‌نویس</span>
+
+<h3>${safe(a.title||"بدون عنوان")}</h3>
+
+<p>نوع معامله: ${transactionName(a.listing_type)}</p>
+
+<p>ثبت‌کننده: ${a.seller_type==="owner"?"مالک":"مشاور املاک"}</p>
+
+<p>شهر: ${safe(a.city||"-")}</p>
+
+<p>محله: ${safe(a.neighborhood||"-")}</p>
+
+<p>متراژ: ${safe(a.area||"-")} متر</p>
+
+<p>قیمت: ${formatNumber(a.price)}</p>
+
+<p>ودیعه: ${formatNumber(a.deposit)}</p>
+
+<p>اجاره ماهانه: ${formatNumber(a.monthly_rent)}</p>
+
+<div class="ad-actions">
+
+<button class="btn gold" onclick="previewAd(${Number(a.local_id)})">پیش‌نمایش</button>
+
+<button class="btn" onclick="editAd(${Number(a.local_id)})">ویرایش</button>
+
+<button class="btn danger" onclick="deleteAd(${Number(a.local_id)})">حذف</button>
+
+</div>
+
+</div>
+
+`).join(""):
+
+'<div class="empty">هنوز آگهی ثبت نکرده‌اید.</div>';
+
+}
+
+function previewAd(id){
+
+const a=readData("aroom_drafts").find(x=>Number(x.local_id)===id);
+
+if(!a)return;
+
+$("previewContent").innerHTML=`
+
+<h3>${safe(a.title||"بدون عنوان")}</h3>
+
+<p>نوع معامله: ${transactionName(a.listing_type)}</p>
+
+<p>نوع ملک: ${safe(a.property_type||"-")}</p>
+
+<p>ثبت‌کننده: ${a.seller_type==="owner"?"مالک":"مشاور املاک"}</p>
+
+<p>شهر: ${safe(a.city||"-")}</p>
+
+<p>منطقه: ${safe(a.district||"-")}</p>
+
+<p>محله: ${safe(a.neighborhood||"-")}</p>
+
+<p>متراژ: ${safe(a.area||"-")} متر</p>
+
+<p>تعداد خواب: ${safe(a.bedrooms||"-")}</p>
+
+<p>سال ساخت: ${safe(a.year_built||"-")}</p>
+
+<p>قیمت: ${formatNumber(a.price)}</p>
+
+<p>ودیعه: ${formatNumber(a.deposit)}</p>
+
+<p>اجاره ماهانه: ${formatNumber(a.monthly_rent)}</p>
+
+<p>توضیحات: ${safe(a.description||"-")}</p>
+
+`;
+
+$("previewBox").classList.remove("hidden");
+
+$("previewBox").scrollIntoView({behavior:"smooth"});
+
+}
+
+function closePreview(){
+
+$("previewBox").classList.add("hidden");
+
+}
+
+function editAd(id){
+
+const ads=readData("aroom_drafts");
+
+const a=ads.find(x=>Number(x.local_id)===id);
+
+if(!a){
+
+alert("آگهی پیدا نشد.");
+
+return;
+
+}
+
+showPage("register");
+
+openForm(a.listing_type||"sale");
+
+$("editingAdId").value=String(id);
+
+Object.entries(a).forEach(([key,value])=>{
+
+const field=$("listingForm").elements.namedItem(key);
+
+if(field && key!=="local_id" && key!=="created_at"){
+
+field.value=value??"";
+
+}
+
+});
+
+$("listingTitle").textContent="ویرایش آگهی";
+
+$("saveListingBtn").textContent="ذخیره تغییرات";
+
+$("listingForms").scrollIntoView({behavior:"smooth"});
+
+}
+
+function deleteAd(id){
+
+if(!confirm("آیا از حذف این آگهی مطمئن هستید؟"))return;
+
+const ads=readData("aroom_drafts").filter(a=>Number(a.local_id)!==id);
+
+saveData("aroom_drafts",ads);
+
 renderMyAds();
+
+}
+
+function renderAds(){
+
+const type=$("filterType").value;
+
+const q=$("filterText").value.trim().toLowerCase();
+
+const ads=readData("aroom_drafts").filter(a=>
+
+a.status==="published"&&
+
+(!type||a.listing_type===type)&&
+
+(!q||(a.title||"").toLowerCase().includes(q))
+
+);
+
+$("publicAds").innerHTML=ads.length?
+
+ads.map(a=>`
+
+<div class="card">
+
+<h3>${safe(a.title)}</h3>
+
+<p>${safe(a.city||"")}</p>
+
+<p>${safe(a.area||"")} متر</p>
+
+</div>
+
+`).join(""):
+
+'<div class="empty">هنوز آگهی منتشرشده‌ای وجود ندارد.</div>';
+
+}
+
+renderMyAds();
+
 </script>
+
 </body>
+
 </html>
