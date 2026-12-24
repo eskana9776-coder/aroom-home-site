@@ -150,8 +150,6 @@ main{padding:10px}
 
 <main>
 
-<!-- خانه -->
-
 <section class="page active" id="home">
 
 <div class="hero">
@@ -162,7 +160,7 @@ main{padding:10px}
 
 <p>سامانه معرفی ملک در سراسر ایران</p>
 
-<button class="btn gold" onclick="showPage('register')">ثبت آگهی ملک</button>
+<button class="btn gold" onclick="openForm('sale')">ثبت آگهی ملک</button>
 
 </div>
 
@@ -214,8 +212,6 @@ main{padding:10px}
 
 </section>
 
-<!-- ملک ها -->
-
 <section class="page" id="properties">
 
 <h2 class="section">جست‌وجوی ملک</h2>
@@ -247,8 +243,6 @@ main{padding:10px}
 <div id="publicAds" class="grid"></div>
 
 </section>
-
-<!-- ثبت آگهی -->
 
 <section class="page" id="register">
 
@@ -316,61 +310,19 @@ main{padding:10px}
 
 </div>
 
-<div>
+<div><label>نام و نام خانوادگی</label><input name="owner_name" required></div>
 
-<label>نام و نام خانوادگی</label>
+<div><label>شماره تماس</label><input name="phone" type="tel" required></div>
 
-<input name="owner_name" required>
+<div><label>عنوان آگهی</label><input name="title" required></div>
 
-</div>
+<div><label>استان</label><input name="province" required placeholder="نام استان"></div>
 
-<div>
+<div><label>شهر</label><input name="city" required placeholder="نام شهر"></div>
 
-<label>شماره تماس</label>
+<div><label>منطقه</label><input name="district" placeholder="منطقه"></div>
 
-<input name="phone" type="tel" required>
-
-</div>
-
-<div>
-
-<label>عنوان آگهی</label>
-
-<input name="title" required>
-
-</div>
-
-<div>
-
-<label>استان</label>
-
-<input name="province" required placeholder="نام استان">
-
-</div>
-
-<div>
-
-<label>شهر</label>
-
-<input name="city" required placeholder="نام شهر">
-
-</div>
-
-<div>
-
-<label>منطقه</label>
-
-<input name="district" placeholder="منطقه">
-
-</div>
-
-<div>
-
-<label>محله</label>
-
-<input name="neighborhood" placeholder="محله">
-
-</div>
+<div><label>محله</label><input name="neighborhood" placeholder="محله"></div>
 
 <div>
 
@@ -398,29 +350,11 @@ main{padding:10px}
 
 </div>
 
-<div>
+<div><label>متراژ</label><input name="area" type="number" min="1" required></div>
 
-<label>متراژ</label>
+<div><label>تعداد خواب</label><input name="bedrooms" type="number" min="0"></div>
 
-<input name="area" type="number" min="1" required>
-
-</div>
-
-<div>
-
-<label>تعداد خواب</label>
-
-<input name="bedrooms" type="number" min="0">
-
-</div>
-
-<div>
-
-<label>سال ساخت</label>
-
-<input name="year_built" type="number">
-
-</div>
+<div><label>سال ساخت</label><input name="year_built" type="number"></div>
 
 <div id="priceField">
 
@@ -490,8 +424,6 @@ main{padding:10px}
 
 </section>
 
-<!-- آگهی های من -->
-
 <section class="page" id="myads">
 
 <h2 class="section">آگهی‌های من</h2>
@@ -546,25 +478,15 @@ main{padding:10px}
 
 </section>
 
-<!-- استوری -->
-
 <section class="page" id="stories">
 
 <h2 class="section">استوری مشاوران</h2>
 
-<div class="note">
-
-انتشار استوری برای مشاوران در نظر گرفته شده است.
-
-انتشار عمومی نیازمند اتصال سرور و احراز نقش است.
-
-</div>
+<div class="note">انتشار استوری برای مشاوران در نظر گرفته شده است. انتشار عمومی نیازمند اتصال سرور و احراز نقش است.</div>
 
 <div class="card">هنوز استوری منتشرشده‌ای وجود ندارد.</div>
 
 </section>
-
-<!-- اشتراک -->
 
 <section class="page" id="subscriptions">
 
@@ -572,53 +494,17 @@ main{padding:10px}
 
 <div class="grid">
 
-<div class="card">
+<div class="card"><span class="badge">رایگان</span><h3>بسته پایه</h3><h2>رایگان</h2><p>امکانات پایه</p></div>
 
-<span class="badge">رایگان</span>
+<div class="card"><span class="badge">نقره‌ای</span><h3>بسته نقره‌ای</h3><h2>۲۹۹ هزار تومان</h2><p>امکانات بیشتر معرفی آگهی</p></div>
 
-<h3>بسته پایه</h3>
-
-<h2>رایگان</h2>
-
-<p>امکانات پایه</p>
+<div class="card"><span class="badge">طلایی</span><h3>بسته طلایی</h3><h2>۵۹۹ هزار تومان</h2><p>امکانات ویژه معرفی آگهی</p></div>
 
 </div>
 
-<div class="card">
-
-<span class="badge">نقره‌ای</span>
-
-<h3>بسته نقره‌ای</h3>
-
-<h2>۲۹۹ هزار تومان</h2>
-
-<p>امکانات بیشتر معرفی آگهی</p>
-
-</div>
-
-<div class="card">
-
-<span class="badge">طلایی</span>
-
-<h3>بسته طلایی</h3>
-
-<h2>۵۹۹ هزار تومان</h2>
-
-<p>امکانات ویژه معرفی آگهی</p>
-
-</div>
-
-</div>
-
-<div class="note">
-
-پرداخت آنلاین و بررسی رسید هنوز فعال نشده است.
-
-</div>
+<div class="note">پرداخت آنلاین و بررسی رسید هنوز فعال نشده است.</div>
 
 </section>
-
-<!-- درخواست ملک -->
 
 <section class="page" id="buyer">
 
@@ -630,21 +516,9 @@ main{padding:10px}
 
 <div class="formgrid">
 
-<div>
+<div><label>نام و نام خانوادگی</label><input name="name" required></div>
 
-<label>نام و نام خانوادگی</label>
-
-<input name="name" required>
-
-</div>
-
-<div>
-
-<label>شماره تماس</label>
-
-<input name="phone" type="tel" required>
-
-</div>
+<div><label>شماره تماس</label><input name="phone" type="tel" required></div>
 
 <div>
 
@@ -664,37 +538,13 @@ main{padding:10px}
 
 </div>
 
-<div>
+<div><label>استان و شهر</label><input name="location" required></div>
 
-<label>استان و شهر</label>
+<div><label>بودجه (تومان)</label><input name="budget" type="number"></div>
 
-<input name="location" required>
+<div><label>متراژ موردنظر</label><input name="area" type="number"></div>
 
-</div>
-
-<div>
-
-<label>بودجه (تومان)</label>
-
-<input name="budget" type="number">
-
-</div>
-
-<div>
-
-<label>متراژ موردنظر</label>
-
-<input name="area" type="number">
-
-</div>
-
-<div class="full">
-
-<label>توضیحات</label>
-
-<textarea name="description"></textarea>
-
-</div>
+<div class="full"><label>توضیحات</label><textarea name="description"></textarea></div>
 
 </div>
 
@@ -705,8 +555,6 @@ main{padding:10px}
 </div>
 
 </section>
-
-<!-- درباره ما -->
 
 <section class="page" id="about">
 
@@ -752,11 +600,7 @@ const value=JSON.parse(localStorage.getItem(key)||"[]");
 
 return Array.isArray(value)?value:[];
 
-}catch(e){
-
-return [];
-
-}
+}catch(e){return [];}
 
 }
 
@@ -796,7 +640,11 @@ b.addEventListener("click",()=>showPage(b.dataset.page));
 
 });
 
+/* اصلاح شده: ابتدا صفحه ثبت آگهی نمایش داده می‌شود */
+
 function openForm(type){
+
+showPage("register");
 
 $("listingForm").reset();
 
@@ -928,15 +776,7 @@ function safe(v){
 
 return String(v??"").replace(/[&<>"']/g,c=>({
 
-"&":"&amp;",
-
-"<":"&lt;",
-
-">":"&gt;",
-
-'"':"&quot;",
-
-"'":"&#39;"
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 
 }[c]));
 
@@ -1006,9 +846,7 @@ $("myAdsList").innerHTML=ads.length?ads.map(a=>`
 
 </div>
 
-`).join(""):
-
-'<div class="empty">هنوز آگهی ثبت نکرده‌اید.</div>';
+`).join(""):'<div class="empty">هنوز آگهی ثبت نکرده‌اید.</div>';
 
 }
 
@@ -1076,8 +914,6 @@ return;
 
 }
 
-showPage("register");
-
 openForm(a.listing_type||"sale");
 
 $("editingAdId").value=String(id);
@@ -1122,9 +958,9 @@ const q=$("filterText").value.trim().toLowerCase();
 
 const ads=readData("aroom_drafts").filter(a=>
 
-a.status==="published"&&
+a.status==="published" &&
 
-(!type||a.listing_type===type)&&
+(!type||a.listing_type===type) &&
 
 (!q||(a.title||"").toLowerCase().includes(q))
 
@@ -1144,9 +980,7 @@ ads.map(a=>`
 
 </div>
 
-`).join(""):
-
-'<div class="empty">هنوز آگهی منتشرشده‌ای وجود ندارد.</div>';
+`).join(""):'<div class="empty">هنوز آگهی منتشرشده‌ای وجود ندارد.</div>';
 
 }
 
