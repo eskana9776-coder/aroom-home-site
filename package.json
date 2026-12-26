@@ -1,6 +1,8 @@
-
 {
   "name": "aroom-home-site",
   "version": "1.0.0",
-  "private": true
+  "private": true,
+  "scripts": {
+    "build": "echo Build completed"
+  }
 }
