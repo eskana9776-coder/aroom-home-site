@@ -1,2029 +1,462 @@
 
-
-<!DOCTYPE html>
-
-<html lang="fa" dir="rtl">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="theme-color" content="#07152d">
-
-<title>AROOM HOME | ارم هوم</title>
-
-<style>
-
-*{box-sizing:border-box}
-
-:root{
-
- --navy:#07152d;
-
- --navy2:#10213e;
-
- --gold:#d5b46a;
-
- --silver:#dce2eb;
-
-}
-
-body{
-
- margin:0;
-
- font-family:Tahoma,Arial,sans-serif;
-
- background:#07152d;
-
- color:#17243b;
-
-}
-
-header{
-
- background:linear-gradient(120deg,#061127,#142746);
-
- color:white;
-
- border-bottom:3px solid var(--gold);
-
- position:sticky;
-
- top:0;
-
- z-index:100;
-
- box-shadow:0 5px 20px #0005;
-
-}
-
-.header-inner{
-
- max-width:1450px;
-
- margin:auto;
-
- padding:12px 20px;
-
- display:grid;
-
- grid-template-columns:220px 1fr;
-
- gap:15px;
-
- align-items:center;
-
-}
-
-.logo{
-
- color:var(--gold);
-
- font-size:25px;
-
- font-weight:bold;
-
- text-align:center;
-
-}
-
-.logo small{
-
- display:block;
-
- color:white;
-
- font-size:12px;
-
- margin-top:8px;
-
-}
-
-nav{
-
- display:flex;
-
- flex-direction:column;
-
- gap:10px;
-
-}
-
-.nav-top,.nav-main{
-
- display:flex;
-
- align-items:center;
-
- justify-content:center;
-
- flex-wrap:wrap;
-
- gap:5px;
-
-}
-
-.nav-top button,.nav-main button{
-
- font-family:inherit;
-
- cursor:pointer;
-
- color:white;
-
- background:transparent;
-
- border:1px solid #d5b46a70;
-
- padding:12px 16px;
-
- border-radius:8px;
-
- font-size:13px;
-
- transition:.2s;
-
-}
-
-.nav-top button:hover,.nav-main button:hover,
-
-nav button.active{
-
- background:var(--gold);
-
- color:#07152d;
-
- font-weight:bold;
-
-}
-
-.nav-main{
-
- background:#08162d;
-
- border:1px solid var(--gold);
-
- border-radius:40px;
-
- padding:5px;
-
-}
-
-.nav-main button{
-
- border:0;
-
- border-left:1px solid #ffffff40;
-
- border-radius:0;
-
-}
-
-.nav-main button:last-child{border-left:0}
-
-main{
-
- max-width:1450px;
-
- margin:auto;
-
- padding:18px;
-
-}
-
-.page{display:none}
-
-.page.active{display:block}
-
-.hero{
-
- min-height:390px;
-
- border:1px solid var(--gold);
-
- border-radius:0 0 25px 25px;
-
- background:
-
- linear-gradient(90deg,#07152d 0%,#07152dcc 48%,#07152d55 100%),
-
- linear-gradient(135deg,#233b60,#101b32 50%,#3a4d68);
-
- color:white;
-
- padding:55px 35px;
-
- margin-bottom:22px;
-
- display:flex;
-
- flex-direction:column;
-
- justify-content:center;
-
- align-items:flex-start;
-
- overflow:hidden;
-
- position:relative;
-
-}
-
-.hero:after{
-
- content:"";
-
- position:absolute;
-
- width:330px;
-
- height:330px;
-
- border:2px solid #d5b46a80;
-
- border-radius:50%;
-
- left:5%;
-
- top:30px;
-
- box-shadow:0 0 0 25px #d5b46a12,
-
- 0 0 0 55px #d5b46a0b;
-
- pointer-events:none;
-
-}
-
-.hero h1{
-
- color:var(--gold);
-
- font-size:55px;
-
- margin:0 0 12px;
-
- position:relative;
-
- z-index:1;
-
-}
-
-.hero p{
-
- font-size:20px;
-
- line-height:2;
-
- position:relative;
-
- z-index:1;
-
-}
-
-.hero .btn{position:relative;z-index:2}
-
-h2.section{
-
- color:var(--gold);
-
- border-right:4px solid var(--gold);
-
- padding-right:12px;
-
-}
-
-.grid{
-
- display:grid;
-
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-
- gap:15px;
-
-}
-
-.card,.formbox{
-
- background:linear-gradient(145deg,#10213e,#07152d);
-
- color:white;
-
- border:1px solid var(--gold);
-
- border-radius:16px;
-
- padding:20px;
-
- margin-bottom:12px;
-
- box-shadow:0 5px 15px #0003;
-
-}
-
-.card h3{color:var(--gold)}
-
-.card p{line-height:1.9;color:#e0e5ee}
-
-button,.btn{cursor:pointer;font-family:inherit}
-
-.btn{
-
- display:inline-block;
-
- background:#172b4c;
-
- color:white;
-
- border:1px solid var(--gold);
-
- border-radius:9px;
-
- padding:12px 18px;
-
- margin:4px;
-
-}
-
-.btn:hover,.gold{
-
- background:linear-gradient(135deg,#f2d68c,#bd9547);
-
- color:#07152d;
-
- font-weight:bold;
-
-}
-
-.danger{background:#a83232;color:white}
-
-label{
-
- display:block;
-
- font-size:13px;
-
- font-weight:bold;
-
- margin:12px 0 6px;
-
- color:var(--gold);
-
-}
-
-input,select,textarea{
-
- width:100%;
-
- padding:12px;
-
- border:1px solid #c5a45e;
-
- border-radius:8px;
-
- font-family:inherit;
-
- background:#fff;
-
- color:#17243b;
-
-}
-
-textarea{min-height:100px}
-
-.formgrid{
-
- display:grid;
-
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-
- gap:10px;
-
-}
-
-.full{grid-column:1/-1}
-
-.hidden{display:none!important}
-
-.note{
-
- background:#fff4d9;
-
- color:#493b1c;
-
- padding:12px;
-
- border-radius:8px;
-
- line-height:1.9;
-
- font-size:13px;
-
- margin:12px 0;
-
-}
-
-.badge{
-
- background:#f2d68c;
-
- color:#493713;
-
- padding:5px 9px;
-
- border-radius:20px;
-
- font-size:12px;
-
-}
-
-.empty{text-align:center;padding:25px;color:#cbd3df}
-
-.stats{
-
- font-size:27px;
-
- color:var(--gold);
-
- font-weight:bold;
-
-}
-
-.ad-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
-
-.preview-title{
-
- color:var(--gold);
-
- border-bottom:1px solid #eee;
-
- padding-bottom:10px;
-
-}
-
-.searchbar{
-
- display:grid;
-
- grid-template-columns:2fr 1fr 1fr 1fr auto;
-
- gap:5px;
-
- background:#fff;
-
- border:4px solid var(--gold);
-
- border-radius:50px;
-
- padding:7px;
-
- margin-top:20px;
-
- position:relative;
-
- z-index:2;
-
- width:100%;
-
-}
-
-.searchbar input,.searchbar select{
-
- border:0;
-
- border-left:1px solid #ddd;
-
- border-radius:0;
-
- min-width:0;
-
-}
-
-.searchbar button{
-
- border:0;
-
- border-radius:40px;
-
- padding:13px 25px;
-
- background:var(--gold);
-
- color:#07152d;
-
- font-weight:bold;
-
-}
-
-.service-card{
-
- text-align:center;
-
- min-height:160px;
-
-}
-
-.service-icon{
-
- font-size:35px;
-
- color:var(--gold);
-
- margin-bottom:10px;
-
-}
-
-.post-image{
-
- width:100%;
-
- max-height:260px;
-
- object-fit:cover;
-
- border-radius:10px;
-
- margin-top:10px;
-
-}
-
-footer{
-
- background:#050e20;
-
- color:white;
-
- text-align:center;
-
- padding:25px;
-
- margin-top:30px;
-
- line-height:2;
-
- border-top:2px solid var(--gold);
-
-}
-
-@media(max-width:850px){
-
- .header-inner{
-
-  grid-template-columns:1fr;
-
-  gap:12px;
-
- }
-
- .logo{font-size:22px}
-
- .nav-top,.nav-main{justify-content:center}
-
- .nav-top button,.nav-main button{
-
-  font-size:11px;
-
-  padding:9px;
-
- }
-
- .hero{min-height:300px;padding:35px 18px}
-
- .hero h1{font-size:35px}
-
- .hero p{font-size:16px}
-
- .searchbar{
-
-  grid-template-columns:1fr 1fr;
-
-  border-radius:15px;
-
- }
-
- .searchbar input:first-child{grid-column:1/-1}
-
- .searchbar button{grid-column:1/-1}
-
-}
-
-@media(max-width:480px){
-
- main{padding:10px}
-
- .nav-top button,.nav-main button{font-size:10px;padding:8px}
-
- .hero h1{font-size:29px}
-
- .hero p{font-size:14px}
-
- .searchbar{grid-template-columns:1fr}
-
- .searchbar input:first-child,.searchbar button{grid-column:auto}
-
- .ad-actions .btn{flex:1;font-size:11px;padding:10px 5px}
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<header>
-
-<div class="header-inner">
-
-<div class="logo">
-
-🏠 AROOM HOME
-
-<small>ارم هوم | خانه‌ای برای انتخاب بهتر</small>
-
-</div>
-
-<nav>
-
-<div class="nav-top">
-
-<button data-page="buyer">درخواست ملک</button>
-
-<button data-page="subscriptions">اشتراک‌ها</button>
-
-<button data-page="stories">استوری مشاوران</button>
-
-<button data-page="myads">آگهی‌های من</button>
-
-<button data-page="posts">پست و عکس</button>
-
-<button data-page="about">درباره ما</button>
-
-</div>
-
-<div class="nav-main">
-
-<button class="active" data-page="home">⌂ خانه</button>
-
-<button data-page="properties" data-filter="sale">🔑 خرید</button>
-
-<button data-page="register" data-form="sale">🤝 فروش</button>
-
-<button data-page="properties" data-filter="rent">🔑 رهن و اجاره</button>
-
-<button data-page="properties" data-filter="office">🏢 املاک اداری</button>
-
-<button data-page="register">＋ ثبت آگهی</button>
-
-</div>
-
-</nav>
-
-</div>
-
-</header>
-
-<main>
-
-<section class="page active" id="home">
-
-<div class="hero">
-
-<h1>ارم هوم</h1>
-
-<p>خانه‌ای برای انتخاب بهتر</p>
-
-<p>سامانه معرفی و جست‌وجوی ملک در سراسر ایران</p>
-
-<button class="btn gold" onclick="showPage('register')">
-
-ثبت آگهی ملک
-
-</button>
-
-<div class="searchbar">
-
-<input id="homeSearch" placeholder="جست‌وجو در عنوان ملک...">
-
-<select id="homeProvince">
-
-<option value="">استان</option>
-
-<option>تهران</option>
-
-<option>البرز</option>
-
-<option>اصفهان</option>
-
-<option>مازندران</option>
-
-</select>
-
-<select id="homeCity">
-
-<option value="">شهر</option>
-
-<option>تهران</option>
-
-<option>کرج</option>
-
-<option>پرند</option>
-
-</select>
-
-<select id="homeType">
-
-<option value="">نوع معامله</option>
-
-<option value="sale">خرید و فروش</option>
-
-<option value="rent">رهن و اجاره</option>
-
-<option value="office">اداری</option>
-
-</select>
-
-<button onclick="homeSearch()">جست‌وجو 🔍</button>
-
-</div>
-
-</div>
-
-<h2 class="section">خدمات ارم هوم</h2>
-
-<div class="grid">
-
-<div class="card service-card">
-
-<div class="service-icon">🏠</div>
-
-<h3>خرید ملک</h3>
-
-<p>مشاهده فایل‌های مناسب خرید</p>
-
-<button class="btn gold" onclick="goProperty('sale')">مشاهده ملک‌ها</button>
-
-</div>
-
-<div class="card service-card">
-
-<div class="service-icon">🤝</div>
-
-<h3>فروش ملک</h3>
-
-<p>معرفی ملک برای فروش</p>
-
-<button class="btn gold" onclick="openForm('sale')">ثبت فایل فروش</button>
-
-</div>
-
-<div class="card service-card">
-
-<div class="service-icon">🔑</div>
-
-<h3>رهن و اجاره</h3>
-
-<p>فایل‌های رهن و اجاره</p>
-
-<button class="btn gold" onclick="goProperty('rent')">مشاهده فایل‌ها</button>
-
-</div>
-
-<div class="card service-card">
-
-<div class="service-icon">🏢</div>
-
-<h3>املاک اداری</h3>
-
-<p>دفتر کار و واحد اداری</p>
-
-<button class="btn gold" onclick="goProperty('office')">مشاهده فایل‌ها</button>
-
-</div>
-
-<div class="card service-card">
-
-<div class="service-icon">📸</div>
-
-<h3>پست و عکس</h3>
-
-<p>تصاویر و معرفی فایل‌های ملکی</p>
-
-<button class="btn gold" onclick="showPage('posts')">مشاهده پست‌ها</button>
-
-</div>
-
-<div class="card service-card">
-
-<div class="service-icon">👥</div>
-
-<h3>استوری مشاوران</h3>
-
-<p>مشاهده معرفی مشاوران</p>
-
-<button class="btn gold" onclick="showPage('stories')">مشاهده استوری‌ها</button>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="page" id="properties">
-
-<h2 class="section">جست‌وجوی ملک</h2>
-
-<div class="formbox">
-
-<label>نوع معامله</label>
-
-<select id="filterType">
-
-<option value="">همه</option>
-
-<option value="sale">فروش</option>
-
-<option value="rent">رهن و اجاره</option>
-
-<option value="office">اداری</option>
-
-</select>
-
-<label>جست‌وجو در عنوان</label>
-
-<input id="filterText" placeholder="عنوان یا نام ملک">
-
-<button class="btn gold" onclick="renderAds()">جست‌وجو</button>
-
-</div>
-
-<div id="publicAds" class="grid"></div>
-
-</section>
-
-<section class="page" id="register">
-
-<h2 class="section">ثبت آگهی ملک</h2>
-
-<div class="grid">
-
-<div class="card">
-
-<h3>فروش ملک</h3>
-
-<p>ثبت مشخصات ملک برای فروش</p>
-
-<button class="btn gold" onclick="openForm('sale')">ورود به فرم</button>
-
-</div>
-
-<div class="card">
-
-<h3>رهن و اجاره</h3>
-
-<p>ثبت مشخصات ملک برای اجاره</p>
-
-<button class="btn gold" onclick="openForm('rent')">ورود به فرم</button>
-
-</div>
-
-<div class="card">
-
-<h3>دفتر کاری و اداری</h3>
-
-<p>ثبت فایل اداری</p>
-
-<button class="btn gold" onclick="openForm('office')">ورود به فرم</button>
-
-</div>
-
-</div>
-
-<div class="formbox hidden" id="listingForms">
-
-<h3 id="listingTitle">فرم ثبت ملک</h3>
-
-<form id="listingForm">
-
-<input type="hidden" name="listing_type" id="listingType">
-
-<input type="hidden" id="editingAdId">
-
-<div class="formgrid">
-
-<div>
-
-<label>نوع ثبت‌کننده</label>
-
-<select name="seller_type" required>
-
-<option value="">انتخاب کنید</option>
-
-<option value="owner">مالک</option>
-
-<option value="agent">مشاور املاک</option>
-
-<option value="representative">نماینده مالک</option>
-
-</select>
-
-</div>
-
-<div>
-
-<label>نام و نام خانوادگی</label>
-
-<input name="owner_name" required>
-
-</div>
-
-<div>
-
-<label>شماره تماس</label>
-
-<input name="phone" type="tel" required>
-
-</div>
-
-<div>
-
-<label>عنوان آگهی</label>
-
-<input name="title" required>
-
-</div>
-
-<div>
-
-<label>استان</label>
-
-<input name="province" required placeholder="نام استان">
-
-</div>
-
-<div>
-
-<label>شهر</label>
-
-<input name="city" required placeholder="نام شهر">
-
-</div>
-
-<div>
-
-<label>منطقه</label>
-
-<input name="district" placeholder="منطقه یا فاز">
-
-</div>
-
-<div>
-
-<label>محله</label>
-
-<input name="neighborhood" placeholder="محله">
-
-</div>
-
-<div>
-
-<label>نوع ملک</label>
-
-<select name="property_type" required>
-
-<option value="">انتخاب کنید</option>
-
-<option>آپارتمان</option>
-
-<option>خانه</option>
-
-<option>ویلا</option>
-
-<option>مغازه</option>
-
-<option>زمین</option>
-
-<option>دفتر اداری</option>
-
-<option>سایر</option>
-
-</select>
-
-</div>
-
-<div>
-
-<label>متراژ</label>
-
-<select name="area" required>
-
-<option value="">انتخاب بازه متراژ</option>
-
-<option value="زیر ۵۰">زیر ۵۰ متر</option>
-
-<option value="۵۰ تا ۶۰">۵۰ تا ۶۰ متر</option>
-
-<option value="۶۰ تا ۷۰">۶۰ تا ۷۰ متر</option>
-
-<option value="۷۰ تا ۸۰">۷۰ تا ۸۰ متر</option>
-
-<option value="۸۰ تا ۹۰">۸۰ تا ۹۰ متر</option>
-
-<option value="۹۰ تا ۱۰۰">۹۰ تا ۱۰۰ متر</option>
-
-<option value="۱۰۰ تا ۱۱۰">۱۰۰ تا ۱۱۰ متر</option>
-
-<option value="۱۱۰ تا ۱۲۰">۱۱۰ تا ۱۲۰ متر</option>
-
-<option value="۱۲۰ تا ۱۵۰">۱۲۰ تا ۱۵۰ متر</option>
-
-<option value="۱۵۰ تا ۲۰۰">۱۵۰ تا ۲۰۰ متر</option>
-
-<option value="بالای ۲۰۰">بالای ۲۰۰ متر</option>
-
-</select>
-
-</div>
-
-<div>
-
-<label>تعداد خواب</label>
-
-<input name="bedrooms" type="number" min="0">
-
-</div>
-
-<div>
-
-<label>سال ساخت</label>
-
-<input name="year_built" type="number">
-
-</div>
-
-<div>
-
-<label>پارکینگ</label>
-
-<select name="parking">
-
-<option value="">انتخاب کنید</option>
-
-<option value="yes">دارد</option>
-
-<option value="no">ندارد</option>
-
-</select>
-
-</div>
-
-<div>
-
-<label>آسانسور</label>
-
-<select name="elevator">
-
-<option value="">انتخاب کنید</option>
-
-<option value="yes">دارد</option>
-
-<option value="no">ندارد</option>
-
-</select>
-
-</div>
-
-<div>
-
-<label>انباری</label>
-
-<select name="storage">
-
-<option value="">انتخاب کنید</option>
-
-<option value="yes">دارد</option>
-
-<option value="no">ندارد</option>
-
-</select>
-
-</div>
-
-<div id="priceField">
-
-<label>قیمت کل (تومان)</label>
-
-<input name="price" type="number" min="0">
-
-</div>
-
-<div id="depositField" class="hidden">
-
-<label>ودیعه (تومان)</label>
-
-<input name="deposit" type="number" min="0">
-
-</div>
-
-<div id="rentField" class="hidden">
-
-<label>اجاره ماهانه (تومان)</label>
-
-<input name="monthly_rent" type="number" min="0">
-
-</div>
-
-<div class="full">
-
-<label>لینک عکس ملک</label>
-
-<input name="image_url" type="url" placeholder="https://...">
-
-</div>
-
-<div class="full">
-
-<label>توضیحات ملک</label>
-
-<textarea name="description"></textarea>
-
-</div>
-
-<div>
-
-<label>عرض جغرافیایی</label>
-
-<input name="latitude" placeholder="Latitude">
-
-</div>
-
-<div>
-
-<label>طول جغرافیایی</label>
-
-<input name="longitude" placeholder="Longitude">
-
-</div>
-
-</div>
-
-<div class="note">
-
-این نسخه اطلاعات را روی همین دستگاه ذخیره می‌کند.
-
-ثبت عمومی و اتصال سرور هنوز فعال نشده است.
-
-</div>
-
-<button class="btn gold" type="submit" id="saveListingBtn">ذخیره پیش‌نویس</button>
-
-<button class="btn" type="button" onclick="cancelEdit()">بازگشت</button>
-
-</form>
-
-</div>
-
-</section>
-
-<section class="page" id="myads">
-
-<h2 class="section">آگهی‌های من</h2>
-
-<div class="grid">
-
-<div class="card">
-
-<h3>تعداد آگهی‌ها</h3>
-
-<div class="stats" id="myAdsCount">۰</div>
-
-<p>مجموع آگهی‌های ذخیره‌شده</p>
-
-</div>
-
-<div class="card">
-
-<h3>آگهی‌های پیش‌نویس</h3>
-
-<div class="stats" id="draftCount">۰</div>
-
-<p>آگهی‌های ذخیره‌شده</p>
-
-</div>
-
-<div class="card">
-
-<h3>مدیریت اشتراک</h3>
-
-<p>مشاهده و ارتقای بسته خدماتی</p>
-
-<button class="btn gold" onclick="showPage('subscriptions')">مشاهده بسته‌ها</button>
-
-</div>
-
-</div>
-
-<h3 style="color:#d5b46a">فهرست آگهی‌ها</h3>
-
-<div id="myAdsList" class="grid"></div>
-
-<div id="previewBox" class="formbox hidden">
-
-<h3 class="preview-title">پیش‌نمایش آگهی</h3>
-
-<div id="previewContent"></div>
-
-<button class="btn" onclick="closePreview()">بستن پیش‌نمایش</button>
-
-</div>
-
-</section>
-
-<section class="page" id="posts">
-
-<h2 class="section">پست و عکس مشاوران</h2>
-
-<div class="note">
-
-مشاوران می‌توانند پست معرفی ملک و تصاویر خود را ثبت کنند.
-
-پست‌ها در این نسخه فقط روی همین دستگاه ذخیره می‌شوند.
-
-</div>
-
-<div class="formbox">
-
-<h3>انتشار پست جدید</h3>
-
-<form id="postForm">
-
-<label>نام مشاور</label>
-
-<input name="agent_name" required placeholder="نام مشاور">
-
-<label>عنوان پست</label>
-
-<input name="title" required placeholder="عنوان معرفی ملک">
-
-<label>لینک تصویر</label>
-
-<input name="image_url" type="url" placeholder="https://...">
-
-<label>توضیحات</label>
-
-<textarea name="description" required></textarea>
-
-<button class="btn gold" type="submit">ثبت پست</button>
-
-</form>
-
-</div>
-
-<h3 style="color:#d5b46a">پست‌های ثبت‌شده</h3>
-
-<div id="postsList" class="grid"></div>
-
-</section>
-
-<section class="page" id="stories">
-
-<h2 class="section">استوری مشاوران</h2>
-
-<div class="note">
-
-انتشار استوری برای مشاوران در نظر گرفته شده است.
-
-انتشار عمومی نیازمند اتصال سرور و احراز نقش است.
-
-</div>
-
-<div class="card">هنوز استوری منتشرشده‌ای وجود ندارد.</div>
-
-</section>
-
-<section class="page" id="subscriptions">
-
-<h2 class="section">اشتراک‌های ارم هوم</h2>
-
-<div class="grid">
-
-<div class="card">
-
-<span class="badge">رایگان</span>
-
-<h3>بسته پایه</h3>
-
-<h2>رایگان</h2>
-
-<p>امکانات پایه</p>
-
-</div>
-
-<div class="card">
-
-<span class="badge">نقره‌ای</span>
-
-<h3>بسته نقره‌ای</h3>
-
-<h2>۲۹۹ هزار تومان</h2>
-
-<p>امکانات بیشتر معرفی آگهی</p>
-
-</div>
-
-<div class="card">
-
-<span class="badge">طلایی</span>
-
-<h3>بسته طلایی</h3>
-
-<h2>۵۹۹ هزار تومان</h2>
-
-<p>امکانات ویژه معرفی آگهی</p>
-
-</div>
-
-</div>
-
-<div class="note">
-
-پرداخت آنلاین و بررسی رسید هنوز فعال نشده است.
-
-قیمت‌ها در این نسخه نمونه هستند.
-
-</div>
-
-</section>
-
-<section class="page" id="buyer">
-
-<h2 class="section">درخواست ملک</h2>
-
-<div class="formbox">
-
-<form id="buyerForm">
-
-<div class="formgrid">
-
-<div>
-
-<label>نام و نام خانوادگی</label>
-
-<input name="name" required>
-
-</div>
-
-<div>
-
-<label>شماره تماس</label>
-
-<input name="phone" type="tel" required>
-
-</div>
-
-<div>
-
-<label>نوع درخواست</label>
-
-<select name="request_type" required>
-
-<option value="">انتخاب کنید</option>
-
-<option>خرید</option>
-
-<option>رهن</option>
-
-<option>اجاره</option>
-
-</select>
-
-</div>
-
-<div>
-
-<label>استان و شهر</label>
-
-<input name="location" required>
-
-</div>
-
-<div>
-
-<label>بودجه (تومان)</label>
-
-<input name="budget" type="number">
-
-</div>
-
-<div>
-
-<label>متراژ موردنظر</label>
-
-<select name="area">
-
-<option value="">انتخاب بازه</option>
-
-<option>زیر ۵۰ متر</option>
-
-<option>۵۰ تا ۷۰ متر</option>
-
-<option>۷۰ تا ۹۰ متر</option>
-
-<option>۹۰ تا ۱۱۰ متر</option>
-
-<option>۱۱۰ تا ۱۵۰ متر</option>
-
-<option>بالای ۱۵۰ متر</option>
-
-</select>
-
-</div>
-
-<div class="full">
-
-<label>توضیحات</label>
-
-<textarea name="description"></textarea>
-
-</div>
-
-</div>
-
-<button class="btn gold" type="submit">ذخیره درخواست</button>
-
-</form>
-
-</div>
-
-</section>
-
-<section class="page" id="about">
-
-<h2 class="section">درباره ارم هوم</h2>
-
-<div class="card">
-
-<h3>AROOM HOME</h3>
-
-<p>سامانه معرفی و جست‌وجوی ملک در سراسر ایران.</p>
-
-<p>خانه‌ای برای انتخاب بهتر</p>
-
-<p>مدیریت: آرمین اسکندری</p>
-
-</div>
-
-</section>
-
-</main>
-
-<footer>
-
-AROOM HOME | ارم هوم<br>
-
-خانه‌ای برای انتخاب بهتر<br>
-
-تمام حقوق محفوظ است.
-
-</footer>
-
-<script>
-
 "use strict";
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-function readData(key){
-
- try{
-
-  const value=JSON.parse(localStorage.getItem(key)||"[]");
-
-  return Array.isArray(value)?value:[];
-
- }catch(e){return [];}
-
-}
-
-function saveData(key,data){
-
- localStorage.setItem(key,JSON.stringify(data));
-
-}
-
-function showPage(id){
-
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-
- const page=$(id);
-
- if(!page)return;
-
- page.classList.add("active");
-
- const btn=document.querySelector('nav button[data-page="'+id+'"]');
-
- if(btn)btn.classList.add("active");
-
- if(id==="myads")renderMyAds();
-
- if(id==="properties")renderAds();
-
- if(id==="posts")renderPosts();
-
- window.scrollTo(0,0);
-
-}
-
-document.querySelectorAll("nav button").forEach(b=>{
-
- b.addEventListener("click",()=>{
-
-  const id=b.dataset.page;
-
-  showPage(id);
-
-  if(id==="properties" && b.dataset.filter){
-
-   $("filterType").value=b.dataset.filter;
-
-   renderAds();
-
+function readData(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch (e) {
+    return [];
   }
+}
 
-  if(b.dataset.form){
+function saveData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
 
-   openForm(b.dataset.form);
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.toggle("active", p.id === id)
+  );
 
-  }
+  document.querySelectorAll("nav button").forEach(b =>
+    b.classList.toggle("active", b.dataset.page === id)
+  );
 
- });
+  const page = $(id);
+  if (!page) return;
 
+  if (id === "myads") renderMyAds();
+  if (id === "properties") renderAds();
+  if (id === "posts") renderPosts();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    const id = button.dataset.page;
+    showPage(id);
+
+    if (id === "properties" && button.dataset.filter) {
+      $("filterType").value = button.dataset.filter;
+      renderAds();
+    }
+
+    if (button.dataset.form) {
+      openForm(button.dataset.form);
+    }
+  });
 });
 
-function goProperty(type){
-
- showPage("properties");
-
- $("filterType").value=type;
-
- renderAds();
-
+function goProperty(type) {
+  showPage("properties");
+  $("filterType").value = type;
+  renderAds();
 }
 
-function homeSearch(){
+function homeSearch() {
+  showPage("properties");
 
- showPage("properties");
+  $("filterType").value = $("homeType").value;
+  $("filterText").value = $("homeSearch").value.trim();
 
- $("filterType").value=$("homeType").value;
-
- $("filterText").value=$("homeSearch").value.trim();
-
- renderAds();
-
+  renderAds();
 }
 
-function openForm(type){
+function openForm(type) {
+  $("listingForm").reset();
+  $("editingAdId").value = "";
+  $("listingType").value = type;
 
- $("listingForm").reset();
+  setFormType(type);
 
- $("editingAdId").value="";
+  $("listingTitle").textContent =
+    type === "sale" ? "فرم فروش ملک" :
+    type === "rent" ? "فرم رهن و اجاره" :
+    "فرم دفتر اداری";
 
- $("listingType").value=type;
+  $("saveListingBtn").textContent = "ذخیره پیش‌نویس";
+  $("listingForms").classList.remove("hidden");
 
- setFormType(type);
-
- $("listingTitle").textContent=
-
- type==="sale"?"فرم فروش ملک":
-
- type==="rent"?"فرم رهن و اجاره":
-
- "فرم دفتر اداری";
-
- $("saveListingBtn").textContent="ذخیره پیش‌نویس";
-
- $("listingForms").classList.remove("hidden");
-
- $("listingForms").scrollIntoView({behavior:"smooth"});
-
+  $("listingForms").scrollIntoView({ behavior: "smooth" });
 }
 
-function setFormType(type){
+function setFormType(type) {
+  $("listingType").value = type;
 
- $("listingType").value=type;
+  $("priceField").classList.toggle("hidden", type === "rent");
+  $("depositField").classList.toggle("hidden", type !== "rent");
+  $("rentField").classList.toggle("hidden", type !== "rent");
 
- $("priceField").classList.toggle("hidden",type==="rent");
+  const price = $("listingForm").elements.namedItem("price");
+  const deposit = $("listingForm").elements.namedItem("deposit");
+  const rent = $("listingForm").elements.namedItem("monthly_rent");
 
- $("depositField").classList.toggle("hidden",type!=="rent");
-
- $("rentField").classList.toggle("hidden",type!=="rent");
-
+  if (price) price.required = type !== "rent";
+  if (deposit) deposit.required = type === "rent";
+  if (rent) rent.required = type === "rent";
 }
 
-function closeForm(){
-
- $("listingForms").classList.add("hidden");
-
+function closeForm() {
+  $("listingForms").classList.add("hidden");
 }
 
-function cancelEdit(){
-
- $("listingForm").reset();
-
- $("editingAdId").value="";
-
- $("saveListingBtn").textContent="ذخیره پیش‌نویس";
-
- closeForm();
-
+function cancelEdit() {
+  $("listingForm").reset();
+  $("editingAdId").value = "";
+  $("saveListingBtn").textContent = "ذخیره پیش‌نویس";
+  closeForm();
 }
 
-$("listingForm").addEventListener("submit",e=>{
+function validImageUrl(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
 
- e.preventDefault();
+$("listingForm").addEventListener("submit", event => {
+  event.preventDefault();
 
- const form=e.target;
+  const form = event.target;
+  const data = Object.fromEntries(new FormData(form).entries());
 
- const data=Object.fromEntries(new FormData(form).entries());
+  data.image_url = validImageUrl(data.image_url);
 
- const ads=readData("aroom_drafts");
+  const ads = readData("aroom_drafts");
+  const editId = $("editingAdId").value;
 
- const editId=$("editingAdId").value;
+  if (editId) {
+    const index = ads.findIndex(
+      a => Number(a.local_id) === Number(editId)
+    );
 
- if(editId){
+    if (index === -1) {
+      alert("آگهی موردنظر پیدا نشد.");
+      return;
+    }
 
-  const index=ads.findIndex(a=>Number(a.local_id)===Number(editId));
+    ads[index] = {
+      ...ads[index],
+      ...data,
+      status: ads[index].status || "draft"
+    };
 
-  if(index===-1){
-
-   alert("آگهی موردنظر پیدا نشد.");
-
-   return;
-
+  } else {
+    data.local_id = Date.now();
+    data.status = "draft";
+    data.created_at = new Date().toISOString();
+    ads.unshift(data);
   }
 
-  ads[index]={...ads[index],...data};
+  saveData("aroom_drafts", ads);
 
- }else{
+  alert(editId
+    ? "تغییرات آگهی ذخیره شد."
+    : "پیش‌نویس آگهی ذخیره شد."
+  );
 
-  data.local_id=Date.now();
+  form.reset();
+  $("editingAdId").value = "";
+  $("saveListingBtn").textContent = "ذخیره پیش‌نویس";
 
-  data.status="draft";
-
-  data.created_at=new Date().toISOString();
-
-  ads.unshift(data);
-
- }
-
- saveData("aroom_drafts",ads);
-
- alert(editId?"تغییرات آگهی ذخیره شد.":"پیش‌نویس آگهی ذخیره شد.");
-
- form.reset();
-
- $("editingAdId").value="";
-
- $("saveListingBtn").textContent="ذخیره پیش‌نویس";
-
- closeForm();
-
- showPage("myads");
-
+  closeForm();
+  showPage("myads");
 });
 
-$("buyerForm").addEventListener("submit",e=>{
+$("buyerForm").addEventListener("submit", event => {
+  event.preventDefault();
 
- e.preventDefault();
+  const data = Object.fromEntries(
+    new FormData(event.target).entries()
+  );
 
- const data=Object.fromEntries(new FormData(e.target).entries());
+  const list = readData("aroom_buyer_drafts");
 
- const list=readData("aroom_buyer_drafts");
+  list.unshift({
+    ...data,
+    local_id: Date.now(),
+    created_at: new Date().toISOString()
+  });
 
- list.unshift({...data,local_id:Date.now()});
+  saveData("aroom_buyer_drafts", list);
 
- saveData("aroom_buyer_drafts",list);
-
- alert("درخواست روی همین دستگاه ذخیره شد.");
-
- e.target.reset();
-
+  alert("درخواست روی همین دستگاه ذخیره شد.");
+  event.target.reset();
 });
 
-$("postForm").addEventListener("submit",e=>{
+$("postForm").addEventListener("submit", event => {
+  event.preventDefault();
 
- e.preventDefault();
+  const data = Object.fromEntries(
+    new FormData(event.target).entries()
+  );
 
- const data=Object.fromEntries(new FormData(e.target).entries());
+  data.image_url = validImageUrl(data.image_url);
 
- const posts=readData("aroom_posts");
+  const posts = readData("aroom_posts");
 
- posts.unshift({
+  posts.unshift({
+    ...data,
+    local_id: Date.now(),
+    created_at: new Date().toISOString()
+  });
 
-  ...data,
+  saveData("aroom_posts", posts);
 
-  local_id:Date.now(),
+  event.target.reset();
+  alert("پست روی همین دستگاه ذخیره شد.");
 
-  created_at:new Date().toISOString()
-
- });
-
- saveData("aroom_posts",posts);
-
- e.target.reset();
-
- alert("پست روی همین دستگاه ذخیره شد.");
-
- renderPosts();
-
+  renderPosts();
 });
 
-function safe(v){
-
- return String(v??"").replace(/[&<>"']/g,c=>({
-
-  "&":"&amp;",
-
-  "<":"&lt;",
-
-  ">":"&gt;",
-
-  '"':"&quot;",
-
-  "'":"&#39;"
-
- }[c]));
-
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
 }
 
-function formatNumber(value){
-
- if(value===undefined||value===null||value==="")return "تعیین نشده";
-
- const n=Number(value);
-
- return Number.isFinite(n)?n.toLocaleString("fa-IR")+" تومان":"تعیین نشده";
-
-}
-
-function transactionName(type){
-
- return type==="sale"?"فروش":
-
- type==="rent"?"رهن و اجاره":
-
- type==="office"?"اداری":"ملک";
-
-}
-
-function renderMyAds(){
-
- const ads=readData("aroom_drafts");
-
- $("myAdsCount").textContent=ads.length.toLocaleString("fa-IR");
-
- $("draftCount").textContent=ads.filter(a=>a.status==="draft").length.toLocaleString("fa-IR");
-
- $("myAdsList").innerHTML=ads.length?ads.map(a=>`
-
- <div class="card">
-
- <span class="badge">پیش‌نویس</span>
-
- <h3>${safe(a.title||"بدون عنوان")}</h3>
-
- <p>نوع معامله: ${transactionName(a.listing_type)}</p>
-
- <p>ثبت‌کننده: ${a.seller_type==="owner"?"مالک":a.seller_type==="agent"?"مشاور املاک":"نماینده مالک"}</p>
-
- <p>شهر: ${safe(a.city||"-")}</p>
-
- <p>محله: ${safe(a.neighborhood||"-")}</p>
-
- <p>متراژ: ${safe(a.area||"-")}</p>
-
- <p>قیمت: ${formatNumber(a.price)}</p>
-
- <p>ودیعه: ${formatNumber(a.deposit)}</p>
-
- <p>اجاره ماهانه: ${formatNumber(a.monthly_rent)}</p>
-
- <div class="ad-actions">
-
- <button class="btn gold" onclick="previewAd(${Number(a.local_id)})">پیش‌نمایش</button>
-
- <button class="btn" onclick="editAd(${Number(a.local_id)})">ویرایش</button>
-
- <button class="btn danger" onclick="deleteAd(${Number(a.local_id)})">حذف</button>
-
- </div>
-
- </div>
-
- `).join(""):'<div class="empty">هنوز آگهی ثبت نکرده‌اید.</div>';
-
-}
-
-function previewAd(id){
-
- const a=readData("aroom_drafts").find(x=>Number(x.local_id)===id);
-
- if(!a)return;
-
- $("previewContent").innerHTML=`
-
- <h3>${safe(a.title||"بدون عنوان")}</h3>
-
- <p>نوع معامله: ${transactionName(a.listing_type)}</p>
-
- <p>نوع ملک: ${safe(a.property_type||"-")}</p>
-
- <p>ثبت‌کننده: ${safe(a.seller_type||"-")}</p>
-
- <p>شهر: ${safe(a.city||"-")}</p>
-
- <p>منطقه: ${safe(a.district||"-")}</p>
-
- <p>محله: ${safe(a.neighborhood||"-")}</p>
-
- <p>متراژ: ${safe(a.area||"-")}</p>
-
- <p>تعداد خواب: ${safe(a.bedrooms||"-")}</p>
-
- <p>سال ساخت: ${safe(a.year_built||"-")}</p>
-
- <p>پارکینگ: ${safe(a.parking||"-")}</p>
-
- <p>آسانسور: ${safe(a.elevator||"-")}</p>
-
- <p>انباری: ${safe(a.storage||"-")}</p>
-
- <p>قیمت: ${formatNumber(a.price)}</p>
-
- <p>ودیعه: ${formatNumber(a.deposit)}</p>
-
- <p>اجاره ماهانه: ${formatNumber(a.monthly_rent)}</p>
-
- <p>توضیحات: ${safe(a.description||"-")}</p>
-
- ${a.image_url?`<img class="post-image" src="${safe(a.image_url)}" alt="تصویر ملک">`:""}
-
- `;
-
- $("previewBox").classList.remove("hidden");
-
- $("previewBox").scrollIntoView({behavior:"smooth"});
-
-}
-
-function closePreview(){
-
- $("previewBox").classList.add("hidden");
-
-}
-
-function editAd(id){
-
- const ads=readData("aroom_drafts");
-
- const a=ads.find(x=>Number(x.local_id)===id);
-
- if(!a){
-
-  alert("آگهی پیدا نشد.");
-
-  return;
-
- }
-
- showPage("register");
-
- openForm(a.listing_type||"sale");
-
- $("editingAdId").value=String(id);
-
- Object.entries(a).forEach(([key,value])=>{
-
-  const field=$("listingForm").elements.namedItem(key);
-
-  if(field && key!=="local_id" && key!=="created_at"){
-
-   field.value=value??"";
-
+function formatNumber(value) {
+  if (value === undefined || value === null || value === "") {
+    return "تعیین نشده";
   }
 
- });
+  const number = Number(value);
 
- setFormType(a.listing_type||"sale");
-
- $("listingTitle").textContent="ویرایش آگهی";
-
- $("saveListingBtn").textContent="ذخیره تغییرات";
-
- $("listingForms").scrollIntoView({behavior:"smooth"});
-
+  return Number.isFinite(number)
+    ? number.toLocaleString("fa-IR") + " تومان"
+    : "تعیین نشده";
 }
 
-function deleteAd(id){
-
- if(!confirm("آیا از حذف این آگهی مطمئن هستید؟"))return;
-
- const ads=readData("aroom_drafts").filter(a=>Number(a.local_id)!==id);
-
- saveData("aroom_drafts",ads);
-
- renderMyAds();
-
+function transactionName(type) {
+  return type === "sale" ? "فروش" :
+    type === "rent" ? "رهن و اجاره" :
+    type === "office" ? "اداری" : "ملک";
 }
 
-function renderAds(){
-
- const type=$("filterType").value;
-
- const q=$("filterText").value.trim().toLowerCase();
-
- const ads=readData("aroom_drafts").filter(a=>
-
-  a.status==="published" &&
-
-  (!type||a.listing_type===type) &&
-
-  (!q||(a.title||"").toLowerCase().includes(q))
-
- );
-
- $("publicAds").innerHTML=ads.length?
-
- ads.map(a=>`
-
- <div class="card">
-
- <h3>${safe(a.title)}</h3>
-
- <p>${safe(a.city||"")}</p>
-
- <p>${safe(a.area||"")} متر</p>
-
- </div>
-
- `).join(""):'<div class="empty">هنوز آگهی منتشرشده‌ای وجود ندارد.</div>';
-
+function sellerName(type) {
+  return type === "owner" ? "مالک" :
+    type === "agent" ? "مشاور املاک" :
+    type === "representative" ? "نماینده مالک" : "تعیین نشده";
 }
 
-function renderPosts(){
-
- const posts=readData("aroom_posts");
-
- $("postsList").innerHTML=posts.length?
-
- posts.map(p=>`
-
- <div class="card">
-
- <span class="badge">ثبت‌شده روی دستگاه</span>
-
- <h3>${safe(p.title||"بدون عنوان")}</h3>
-
- <p>مشاور: ${safe(p.agent_name||"-")}</p>
-
- <p>${safe(p.description||"")}</p>
-
- ${p.image_url?`<img class="post-image" src="${safe(p.image_url)}" alt="تصویر پست">`:""}
-
- <div class="ad-actions">
-
- <button class="btn danger" onclick="deletePost(${Number(p.local_id)})">حذف پست</button>
-
- </div>
-
- </div>
-
- `).join(""):'<div class="empty">هنوز پستی ثبت نشده است.</div>';
-
+function yesNo(value) {
+  return value === "yes" ? "دارد" :
+    value === "no" ? "ندارد" : "تعیین نشده";
 }
 
-function deletePost(id){
+function renderMyAds() {
+  const ads = readData("aroom_drafts");
 
- if(!confirm("پست حذف شود؟"))return;
+  $("myAdsCount").textContent =
+    ads.length.toLocaleString("fa-IR");
 
- const posts=readData("aroom_posts").filter(p=>Number(p.local_id)!==id);
+  $("draftCount").textContent =
+    ads.filter(a => a.status === "draft").length
+      .toLocaleString("fa-IR");
 
- saveData("aroom_posts",posts);
+  $("myAdsList").innerHTML = ads.length
+    ? ads.map(a => `
+      <div class="card">
+        <span class="badge">
+          ${a.status === "published" ? "منتشرشده" : "پیش‌نویس"}
+        </span>
 
- renderPosts();
+        <h3>${safe(a.title || "بدون عنوان")}</h3>
+        <p>نوع معامله: ${transactionName(a.listing_type)}</p>
+        <p>ثبت‌کننده: ${sellerName(a.seller_type)}</p>
+        <p>شهر: ${safe(a.city || "-")}</p>
+        <p>محله: ${safe(a.neighborhood || "-")}</p>
+        <p>متراژ: ${safe(a.area || "-")}</p>
 
+        <p>قیمت: ${formatNumber(a.price)}</p>
+        <p>ودیعه: ${formatNumber(a.deposit)}</p>
+        <p>اجاره ماهانه: ${formatNumber(a.monthly_rent)}</p>
+
+        <div class="ad-actions">
+          <button class="btn gold"
+            onclick="previewAd(${Number(a.local_id)})">
+            پیش‌نمایش
+          </button>
+
+          <button class="btn"
+            onclick="editAd(${Number(a.local_id)})">
+            ویرایش
+          </button>
+
+          <button class="btn danger"
+            onclick="deleteAd(${Number(a.local_id)})">
+            حذف
+          </button>
+        </div>
+      </div>
+    `).join("")
+    : '<div class="empty">هنوز آگهی ثبت نکرده‌اید.</div>';
+}
+
+function previewAd(id) {
+  const a = readData("aroom_drafts").find(
+    item => Number(item.local_id) === id
+  );
+
+  if (!a) return;
+
+  const image = validImageUrl(a.image_url);
+
+  $("previewContent").innerHTML = `
+    <h3>${safe(a.title || "بدون عنوان")}</h3>
+
+    <p>نوع معامله: ${transactionName(a.listing_type)}</p>
+    <p>نوع ملک: ${safe(a.property_type || "-")}</p>
+    <p>ثبت‌کننده: ${sellerName(a.seller_type)}</p>
+    <p>نام: ${safe(a.owner_name || "-")}</p>
+    <p>شهر: ${safe(a.city || "-")}</p>
+    <p>منطقه: ${safe(a.district || "-")}</p>
+    <p>محله: ${safe(a.neighborhood || "-")}</p>
+    <p>متراژ: ${safe(a.area || "-")}</p>
+    <p>تعداد خواب: ${safe(a.bedrooms || "-")}</p>
+    <p>سال ساخت: ${safe(a.year_built || "-")}</p>
+    <p>پارکینگ: ${yesNo(a.parking)}</p>
+    <p>آسانسور: ${yesNo(a.elevator)}</p>
+    <p>انباری: ${yesNo(a.storage)}</p>
+    <p>قیمت: ${formatNumber(a.price)}</p>
+    <p>ودیعه: ${formatNumber(a.deposit)}</p>
+    <p>اجاره ماهانه: ${formatNumber(a.monthly_rent)}</p>
+    <p>توضیحات: ${safe(a.description || "-")}</p>
+    ${image
+      ? `<img class="post-image" src="${safe(image)}" alt="تصویر ملک">`
+      : ""}
+  `;
+
+  $("previewBox").classList.remove("hidden");
+  $("previewBox").scrollIntoView({ behavior: "smooth" });
+}
+
+function closePreview() {
+  $("previewBox").classList.add("hidden");
+}
+
+function editAd(id) {
+  const ads = readData("aroom_drafts");
+  const ad = ads.find(a => Number(a.local_id) === id);
+
+  if (!ad) {
+    alert("آگهی پیدا نشد.");
+    return;
+  }
+
+  showPage("register");
+  openForm(ad.listing_type || "sale");
+
+  $("editingAdId").value = String(id);
+
+  Object.entries(ad).forEach(([key, value]) => {
+    const field = $("listingForm").elements.namedItem(key);
+
+    if (field && key !== "local_id" && key !== "created_at") {
+      field.value = value ?? "";
+    }
+  });
+
+  setFormType(ad.listing_type || "sale");
+
+  $("listingTitle").textContent = "ویرایش آگهی";
+  $("saveListingBtn").textContent = "ذخیره تغییرات";
+
+  $("listingForms").scrollIntoView({ behavior: "smooth" });
+}
+
+function deleteAd(id) {
+  if (!confirm("آیا از حذف این آگهی مطمئن هستید؟")) return;
+
+  const ads = readData("aroom_drafts").filter(
+    a => Number(a.local_id) !== id
+  );
+
+  saveData("aroom_drafts", ads);
+  renderMyAds();
+}
+
+function renderAds() {
+  const type = $("filterType").value;
+  const query = $("filterText").value.trim().toLowerCase();
+
+  const ads = readData("aroom_drafts").filter(a => {
+    const searchable = [
+      a.title,
+      a.province,
+      a.city,
+      a.neighborhood,
+      a.district
+    ].join(" ").toLowerCase();
+
+    return a.status === "published" &&
+      (!type || a.listing_type === type) &&
+      (!query || searchable.includes(query));
+  });
+
+  $("publicAds").innerHTML = ads.length
+    ? ads.map(a => `
+      <div class="card">
+        <h3>${safe(a.title || "بدون عنوان")}</h3>
+        <p>${safe(a.province || "")} - ${safe(a.city || "")}</p>
+        <p>${safe(a.neighborhood || "")}</p>
+        <p>متراژ: ${safe(a.area || "-")}</p>
+        <p>نوع معامله: ${transactionName(a.listing_type)}</p>
+        <p>قیمت: ${formatNumber(a.price)}</p>
+        ${a.image_url && validImageUrl(a.image_url)
+          ? `<img class="post-image" src="${safe(validImageUrl(a.image_url))}" alt="تصویر ملک">`
+          : ""}
+      </div>
+    `).join("")
+    : '<div class="empty">هنوز آگهی منتشرشده‌ای وجود ندارد.</div>';
+}
+
+function renderPosts() {
+  const posts = readData("aroom_posts");
+
+  $("postsList").innerHTML = posts.length
+    ? posts.map(p => `
+      <div class="card">
+        <span class="badge">ثبت‌شده روی دستگاه</span>
+        <h3>${safe(p.title || "بدون عنوان")}</h3>
+        <p>مشاور: ${safe(p.agent_name || "-")}</p>
+        <p>${safe(p.description || "")}</p>
+
+        ${p.image_url && validImageUrl(p.image_url)
+          ? `<img class="post-image" src="${safe(validImageUrl(p.image_url))}" alt="تصویر پست">`
+          : ""}
+
+        <div class="ad-actions">
+          <button class="btn danger"
+            onclick="deletePost(${Number(p.local_id)})">
+            حذف پست
+          </button>
+        </div>
+      </div>
+    `).join("")
+    : '<div class="empty">هنوز پستی ثبت نشده است.</div>';
+}
+
+function deletePost(id) {
+  if (!confirm("پست حذف شود؟")) return;
+
+  const posts = readData("aroom_posts").filter(
+    p => Number(p.local_id) !== id
+  );
+
+  saveData("aroom_posts", posts);
+  renderPosts();
 }
 
 renderMyAds();
-
-</script>
-
-</body>
-
-</html>
